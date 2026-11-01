@@ -21,13 +21,12 @@
   <!-- Navigation Header -->
   <nav class="cute-nav">
     <div class="cute-nav-inner">
-      <a href="../index.html" class="cute-brand">
-        <span class="brand-sparkle">✨</span> Maddie's Space 🌸
+      <a href="../index.html" class="cute-brand" aria-label="Maddie's Space - Return to Home">
+        <span class="brand-sparkle" aria-hidden="true">✨</span> Maddie's Space 🌸
       </a>
       <ul class="nav-links">
-        <li><a href="../index.html">🏠 Home</a></li>
         <li><a href="../index.html#angel">🐾 Angel Baby</a></li>
-        <li><a href="resume.html" class="active">📄 Resume</a></li>
+        <li><a href="resume.html" class="active" aria-current="page">📄 Resume</a></li>
         <li><a href="about.html">🌸 About</a></li>
         <li><a href="../index.html#coursework">📚 DH101</a></li>
       </ul>
@@ -55,7 +54,7 @@
           </div>
         </div>
         <div class="resume-actions">
-          <button onclick="window.print()" class="btn-cute btn-primary">
+          <button onclick="window.print()" class="btn-cute btn-primary" type="button" aria-label="Print or save resume as PDF">
             🖨️ Print / Save PDF
           </button>
         </div>

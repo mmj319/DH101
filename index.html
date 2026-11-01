@@ -132,13 +132,13 @@
             </div>
 
             <div class="dog-gallery-thumbnails" id="dogThumbs">
-              <div class="dog-thumb active-thumb" onclick="swapDogPhoto('assets/images/angel-baby.jpg', 'Angel Baby on the couch')">
+              <button type="button" class="dog-thumb active-thumb" onclick="swapDogPhoto('assets/images/angel-baby.jpg', 'Angel Baby on the couch')" aria-label="View photo: Angel Baby on the couch">
                 <img src="assets/images/angel-baby.jpg" alt="Angel Baby on the couch">
-              </div>
-              <label for="dogPhotoUpload" class="dog-thumb dog-add-slot">
-                <span>➕</span>
+              </button>
+              <button type="button" class="dog-thumb dog-add-slot" onclick="document.getElementById('dogPhotoUpload').click()" aria-label="Upload photo to preview in gallery">
+                <span aria-hidden="true">➕</span>
                 <span>Upload</span>
-              </label>
+              </button>
             </div>
             <p id="uploadNote" style="font-size: 0.8rem; color: var(--text-light); margin-top: 8px;">
               ✨ Tip: Click "+ Add a Photo" above to preview any other pictures of Angel in this frame!
@@ -155,7 +155,7 @@
           <span class="section-title-icon">📄</span> My Resume
         </h2>
         <div class="resume-actions">
-          <button onclick="window.print()" class="btn-cute btn-primary" title="Print or save as PDF">
+          <button onclick="window.print()" class="btn-cute btn-primary" type="button" aria-label="Print or save resume as PDF">
             🖨️ Print / Save PDF
           </button>
         </div>
@@ -347,7 +347,7 @@
       </div>
 
       <!-- Weekly Reflections Hub -->
-      <div class="cute-card" style="margin-bottom: 20px;">
+      <div class="cute-card" id="reflections-hub" style="margin-bottom: 20px;">
         <h3 style="color: var(--primary-deep); margin-bottom: 4px; display: flex; align-items: center; gap: 8px;">
           <span>📝</span> Weekly Reflections
         </h3>
@@ -372,7 +372,7 @@
       </div>
 
       <!-- Weekly Makes Hub -->
-      <div class="cute-card">
+      <div class="cute-card" id="makes-hub">
         <h3 style="color: var(--primary-deep); margin-bottom: 4px; display: flex; align-items: center; gap: 8px;">
           <span>🛠️</span> Weekly Critical Makes
         </h3>
@@ -427,10 +427,12 @@
             
             // Add new thumbnail
             const thumbContainer = document.getElementById('dogThumbs');
-            const newThumb = document.createElement('div');
+            const newThumb = document.createElement('button');
+            newThumb.type = 'button';
             newThumb.className = 'dog-thumb';
+            newThumb.setAttribute('aria-label', 'View photo: Angel Baby photo');
             newThumb.onclick = function() { swapDogPhoto(newSrc, 'Angel Baby photo'); };
-            newThumb.innerHTML = `<img src="${newSrc}" alt="Angel Baby">`;
+            newThumb.innerHTML = `<img src="${newSrc}" alt="Angel Baby photo">`;
             
             // Insert before the upload slot
             const addSlot = thumbContainer.querySelector('.dog-add-slot');

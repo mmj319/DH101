@@ -87,13 +87,12 @@ def build_reflection_html(week_id, num, prompt, paragraphs, prev_week, next_week
   <!-- Navigation Header -->
   <nav class="cute-nav">
     <div class="cute-nav-inner">
-      <a href="../index.html" class="cute-brand">
-        <span class="brand-sparkle">✨</span> Maddie's Space 🌸
+      <a href="../index.html" class="cute-brand" aria-label="Maddie's Space - Return to Home">
+        <span class="brand-sparkle" aria-hidden="true">✨</span> Maddie's Space 🌸
       </a>
       <ul class="nav-links">
-        <li><a href="../index.html">🏠 Home</a></li>
         <li><a href="../index.html#angel">🐾 Angel Baby</a></li>
-        <li><a href="../index.html#resume">📄 Resume</a></li>
+        <li><a href="../pages/resume.html">📄 Resume</a></li>
         <li><a href="../pages/about.html">🌸 About</a></li>
         <li><a href="../index.html#coursework" class="active">📚 DH101</a></li>
       </ul>
@@ -124,7 +123,7 @@ def build_reflection_html(week_id, num, prompt, paragraphs, prev_week, next_week
           {prev_top}
         </div>
         <div>
-          <a href="../index.html#coursework" class="btn-cute btn-secondary" style="font-size: 0.85rem; padding: 6px 14px;">📚 DH101 Hub</a>
+          <a href="../index.html#reflections-hub" class="btn-cute btn-secondary" style="font-size: 0.85rem; padding: 6px 14px;">📚 DH101 Hub</a>
         </div>
         <div>
           {next_top}
@@ -144,7 +143,7 @@ def build_reflection_html(week_id, num, prompt, paragraphs, prev_week, next_week
       <!-- Bottom Navigation -->
       <div style="margin-top: 48px; padding-top: 24px; border-top: 2px dashed var(--border-soft); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
         {prev_bottom}
-        <a href="../index.html#coursework" class="btn-cute btn-primary">🌸 Back to DH101 Hub</a>
+        <a href="../index.html#reflections-hub" class="btn-cute btn-primary">🌸 Back to DH101 Hub</a>
         {next_bottom}
       </div>
     </article>

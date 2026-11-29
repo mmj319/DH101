@@ -69,7 +69,7 @@
       <section class="future-experience" aria-labelledby="future-title">
         <header class="future-hero">
           <div>
-            <p class="future-kicker">Mission: build a lower-pressure AI future</p>
+            <p class="future-kicker">Evidence-led scenarios · explore the trade-offs</p>
             <h3 id="future-title">The Environmental Future of AI: Three Possible Paths</h3>
             <p>These are hypothetical possibilities, not predictions. Explore the full lifecycle of AI—from mineral extraction to hardware disposal.</p>
           </div>
@@ -80,25 +80,48 @@
           </div>
         </header>
 
-        <div class="game-hud" aria-label="Game progress">
-          <div class="game-score">
-            <span>Eco score</span>
-            <strong id="eco-score">0</strong>
+        <section class="evidence-deck" aria-labelledby="evidence-title">
+          <div class="section-heading">
+            <p class="future-kicker">What the research can quantify</p>
+            <h4 id="evidence-title">A measured baseline—not an AI-only footprint</h4>
+            <p>The paper reports figures for all data centers and all electronic waste. They show the scale of the systems AI uses, but they do not isolate AI’s share.</p>
           </div>
-          <div class="game-progress">
-            <div class="game-progress-heading">
-              <span id="game-mission">Mission 1 · Compare all 3 futures</span>
-              <span id="game-progress-text">0 / 3</span>
-            </div>
-            <div class="game-progress-track" aria-hidden="true"><i id="game-progress-bar"></i></div>
+          <div class="evidence-grid">
+            <article class="evidence-card">
+              <span class="evidence-label">All data centers · 2020</span>
+              <strong class="evidence-number">196–400 <small>TWh</small></strong>
+              <p>Estimated worldwide data-center electricity use—described in the paper as about <strong>1% of global electricity use</strong>.</p>
+              <div class="hundred-meter">
+                <div class="meter-caption"><span>Share of global electricity</span><strong>≈ 1 in 100</strong></div>
+                <progress max="100" value="1" aria-label="About one percent of global electricity"></progress>
+                <small>Each mark represents 1% of global electricity; one is highlighted.</small>
+                <div class="meter-marks" data-percent="1" aria-hidden="true"></div>
+              </div>
+              <div class="cooling-meter">
+                <div class="meter-caption"><span>Inside a data center</span><strong>Cooling: up to 40%</strong></div>
+                <div class="energy-units" role="img" aria-label="Of ten equal energy units, up to four can be used for cooling">
+                  <i class="cooling-unit"></i><i class="cooling-unit"></i><i class="cooling-unit"></i><i class="cooling-unit"></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                </div>
+                <small>Illustration of the paper’s “up to” figure, not a typical value for every facility.</small>
+              </div>
+              <p class="evidence-citation">Zhuk (2023), p. 937; the paper cites Garcia (2022) and Masanet et al. (2020).</p>
+            </article>
+
+            <article class="evidence-card">
+              <span class="evidence-label">All electronic waste · 2020</span>
+              <strong class="evidence-number">53.6 <small>million tonnes</small></strong>
+              <p>Global e-waste generated. The paper reports that only <strong>17.4%</strong> was officially collected and recycled.</p>
+              <div class="hundred-meter">
+                <div class="meter-caption"><span>Formal collection + recycling</span><strong>17.4 of 100</strong></div>
+                <progress max="100" value="17.4" aria-label="17.4 percent of global e-waste officially collected and recycled"></progress>
+                <small>Out of 100 equal parts, about 17 were formally collected and recycled.</small>
+                <div class="meter-marks e-waste-marks" data-percent="17.4" aria-hidden="true"></div>
+              </div>
+              <p class="evidence-citation">Zhuk (2023), p. 934; the paper attributes these figures to the Global E-waste Monitor 2020.</p>
+            </article>
           </div>
-          <div class="game-streak">
-            <span>Badge</span>
-            <strong id="game-badge">🌱 Explorer</strong>
-          </div>
-          <button type="button" id="game-reset" class="game-reset" aria-label="Reset game progress">↻ Reset</button>
-        </div>
-        <p id="game-toast" class="game-toast" aria-live="polite">Explore a future to begin.</p>
+          <p class="evidence-limit"><strong>How to read this:</strong> neither figure measures AI alone. The futures below are possible choices about AI’s share of energy demand, hardware production, disposal, and disclosure—not forecasts calculated from these totals.</p>
+        </section>
 
         <div class="future-tabs" role="tablist" aria-label="Possible AI futures">
           <button type="button" class="future-tab active" role="tab" aria-selected="true" aria-controls="future-landscape" tabindex="0" data-future="unchecked">
@@ -228,11 +251,11 @@
         </section>
 
         <footer class="future-sources">
-          <strong>Research foundation</strong>
-          <p>AI’s impact includes minerals, batteries, manufacturing, transportation, electricity, computing infrastructure, and hardware disposal.</p>
+          <strong>Research used and scope notes</strong>
+          <p>AI’s hardware lifecycle includes mineral extraction, battery and chip manufacture, servers, transportation, data-center operation, and disposal. The second supplied source discusses these stages and disclosure gaps (pp. 33, 42–45, 50). Its full text requires access through Informit; no unverified figures from it are presented here.</p>
           <ul>
-            <li><a href="https://doi.org/10.21202/jdtl.2023.40" target="_blank" rel="noopener noreferrer">Source DOI: 10.21202/jdtl.2023.40 ↗</a></li>
-            <li><a href="https://search.informit.org/doi/pdf/10.3316/informit.T2025123000001800420215971" target="_blank" rel="noopener noreferrer">Source PDF ↗</a></li>
+            <li>Zhuk, A. (2023). “Artificial Intelligence Impact on the Environment: Hidden Ecological Costs and Ethical-Legal Issues.” <em>Journal of Digital Technologies and Law</em>, 1(4), 932–954. Figures cited here: pp. 934, 937. <a href="https://doi.org/10.21202/jdtl.2023.40" target="_blank" rel="noopener noreferrer">Article and DOI ↗</a></li>
+            <li><a href="https://search.informit.org/doi/pdf/10.3316/informit.T2025123000001800420215971" target="_blank" rel="noopener noreferrer">Second supplied source (Informit) ↗</a> — page references supplied with this project.</li>
           </ul>
           <p class="closing-line">AI may exist in the digital world, but its environmental consequences are very real.</p>
         </footer>

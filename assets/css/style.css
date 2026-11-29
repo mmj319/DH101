@@ -1062,14 +1062,28 @@ a:hover {
   margin: 4px 0 8px;
 }
 .future-kicker { color: var(--primary-deep); font-size: .78rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
-.game-hud {
-  display:grid;grid-template-columns:auto minmax(220px,1fr) auto auto;align-items:center;gap:12px;
-  margin:16px 0 8px;padding:12px;border:1px solid var(--border-soft);border-radius:var(--radius-md);background:var(--bg-card);box-shadow:var(--shadow-sm)
-}
-.game-score,.game-streak{text-align:center;min-width:88px}.game-score span,.game-streak span{display:block;font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;color:var(--text-muted)}.game-score strong{display:block;font-size:1.5rem;color:var(--primary-deep)}.game-streak strong{display:block;font-size:.78rem;margin-top:3px}
-.game-progress-heading{display:flex;justify-content:space-between;gap:8px;font-size:.78rem;font-weight:800}.game-progress-track{height:8px;margin-top:7px;border-radius:999px;background:var(--bg-card-alt);overflow:hidden}.game-progress-track i{display:block;width:0;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--primary-pink),#72bd91);transition:width .35s ease}
-.game-reset{border:1px solid var(--border-soft);border-radius:999px;background:var(--bg-card-alt);color:var(--text-main);min-height:40px;padding:7px 10px;cursor:pointer}.game-reset:hover{border-color:var(--primary-pink)}
-.game-toast{min-height:24px;margin:2px 0 10px;text-align:center;color:var(--primary-deep);font-size:.82rem;font-weight:800}
+.evidence-deck { margin:22px 0 30px;padding:20px;border:1px solid var(--border-soft);border-radius:var(--radius-lg);background:linear-gradient(145deg,var(--bg-card-alt),var(--bg-card)); }
+.evidence-deck .section-heading { margin-bottom:16px; }
+.evidence-grid { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px; }
+.evidence-card { min-width:0;padding:18px;border:1px solid var(--border-soft);border-radius:var(--radius-md);background:var(--bg-card); }
+.evidence-label { display:block;color:var(--text-muted);font-size:.75rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase; }
+.evidence-number { display:block;margin:4px 0;font-family:'Quicksand',sans-serif;font-size:clamp(2rem,4vw,2.7rem);line-height:1.1;color:var(--primary-deep); }
+.evidence-number small { font-size:.48em; }
+.evidence-card>p { font-size:.88rem; }
+.hundred-meter,.cooling-meter { margin-top:14px;padding:12px;border-radius:12px;background:var(--bg-card-alt); }
+.meter-caption { display:flex;justify-content:space-between;gap:10px;font-size:.78rem; }
+.meter-caption strong { text-align:right;color:var(--primary-deep); }
+.hundred-meter progress { display:block;width:100%;height:12px;margin:9px 0 4px;accent-color:#4d9469; }
+.hundred-meter>small,.cooling-meter>small { display:block;color:var(--text-muted);font-size:.72rem; }
+.meter-marks { display:grid;grid-template-columns:repeat(10,minmax(5px,1fr));gap:3px;margin-top:8px; }
+.meter-marks i { display:block;aspect-ratio:1;border-radius:2px;background:var(--border-soft); }
+.meter-marks i.selected { background:#4d9469; }
+.meter-marks i.partial { background:linear-gradient(to right,#4d9469 var(--partial-fill),var(--border-soft) var(--partial-fill)); }
+.energy-units { display:grid;grid-template-columns:repeat(10,minmax(8px,1fr));gap:4px;margin:9px 0; }
+.energy-units i { height:22px;border-radius:4px;background:var(--border-soft); }
+.energy-units i.cooling-unit { background:#438caa; }
+.evidence-citation { margin-top:12px!important;font-size:.73rem!important;color:var(--text-muted); }
+.evidence-limit { margin:14px 0 0;padding:12px 14px;border-left:4px solid var(--primary-pink);border-radius:0 10px 10px 0;background:var(--bg-card);font-size:.82rem; }
 .future-legend { display: grid; gap: 7px; min-width: 150px; font-size: .82rem; }
 .impact-dot { display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:6px; }
 .impact-dot.high { background:#d36d55; }.impact-dot.mixed { background:#d9a441; }.impact-dot.low { background:#58a477; }
@@ -1123,19 +1137,19 @@ a:hover {
 
 @media (max-width:760px){
   .future-hero{align-items:start;padding:18px}.future-legend{display:none}.future-tabs{grid-template-columns:1fr}.future-tab{min-height:68px;padding:10px 12px}
-  .game-hud{grid-template-columns:auto 1fr auto}.game-streak{display:none}.game-reset{grid-column:3}.game-progress{min-width:0}
+  .evidence-grid{grid-template-columns:1fr}
   .future-landscape{min-height:360px}.landscape-copy{width:auto;left:14px;right:14px}.datacenter{right:5%;width:120px}.mine{left:5%;bottom:10px}.ewaste{right:38%}
   .category-grid{grid-template-columns:1fr}.comparison-table{overflow-x:auto}.comparison-row{min-width:720px}.decision-controls{grid-template-columns:repeat(2,1fr)}.decision-controls button:last-child{grid-column:1/-1}.cause-chain{flex-wrap:wrap}.cause-chain span{flex-basis:40%}.cause-chain b{display:none}.chain-outcome{flex-basis:100%!important}
 }
 
 @media (max-width:600px) {
   .future-experience { width:100%; }
-  .game-hud { grid-template-columns:58px minmax(0,1fr) 40px;gap:7px;padding:8px; }
-  .game-score { min-width:58px; }
-  .game-score strong { font-size:1.25rem; }
-  .game-progress-heading { font-size:.68rem; }
-  .game-reset { width:40px;min-height:40px;padding:0;font-size:1.1rem;overflow:hidden; }
-  .game-toast { font-size:.76rem; }
+  .evidence-deck { padding:14px; }
+  .evidence-card { padding:14px; }
+  .meter-caption { font-size:.72rem; }
+  .meter-marks { gap:2px; }
+  .energy-units { gap:3px; }
+  .energy-units i { height:18px; }
   .future-hero h3 { font-size:1.55rem; }
   .future-hero p { font-size:.92rem; }
   .tab-number { width:34px;height:34px;flex:none; }

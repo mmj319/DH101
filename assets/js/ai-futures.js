@@ -5,33 +5,33 @@
     unchecked: {
       title: 'Unchecked AI Expansion',
       label: 'High pressure future',
-      description: 'AI demand grows, fossil-fuel electricity remains important, hardware is replaced quickly, and public disclosures stay limited.',
-      energy: 'Growing AI demand requires more computing infrastructure. Data centers rely heavily on fossil-fuel electricity.',
-      resources: 'Demand for AI hardware drives continued extraction of minerals and metals, affecting ecosystems and communities.',
-      waste: 'Rapid hardware replacement creates growing piles of discarded equipment, while valuable materials can be lost.',
-      transparency: 'Environmental disclosures are limited, making energy use and resource impacts difficult to assess.',
+      description: 'In this hypothetical, expanding AI adds pressure to electricity and hardware systems. The research benchmark—196–400 TWh in 2020—covers all data centers, not AI alone.',
+      energy: 'The cited 196–400 TWh estimate is for all data centers worldwide in 2020, about 1% of global electricity use; it does not isolate AI. The paper says cooling can use up to 40% of a data center’s energy.',
+      resources: 'More hardware demand means more extraction and manufacturing. The supplied lifecycle source identifies minerals, batteries, chips, servers, and transport as upstream parts of AI.',
+      waste: 'The research reports 53.6 million tonnes of global e-waste in 2020; only 17.4% was officially collected and recycled. This is all e-waste, not AI-specific waste.',
+      transparency: 'The supplied source says companies do not always disclose energy use, making AI’s share of broader data-center electricity difficult to identify.',
       reports: ['Unreported', 'Unclear', 'Limited'],
       pile: '▰▰▰▰▰'
     },
     sustainable: {
       title: 'Sustainable Development',
       label: 'Lower pressure future',
-      description: 'Renewable energy, efficient computing, responsible sourcing, repair, reuse, recycling, and public reporting reduce impacts—but do not eliminate them.',
-      energy: 'Data centers increasingly use renewable energy. More efficient computing reduces energy for individual tasks, while demand is actively managed.',
-      resources: 'Responsible sourcing, longer-lasting hardware, recycling, reuse, and greater attention to mining consequences reduce resource pressure.',
-      waste: 'Hardware lasts longer, equipment is repaired and reused, and recycling programs recover valuable materials.',
-      transparency: 'Companies disclose energy and environmental impacts. Supply chains and standards become easier for the public to assess.',
+      description: 'In this hypothetical, cleaner electricity and longer-lived hardware ease pressure. They do not remove the need for data-center power, cooling, minerals, manufacturing, or end-of-life handling.',
+      energy: 'Renewables change the electricity source; efficiency can reduce energy per task. The cited all-data-center benchmark remains 196–400 TWh in 2020, with cooling accounting for up to 40% in the paper’s account.',
+      resources: 'Repair and reuse can slow replacement, but they cannot remove the mineral, battery, chip, server, and transport stages identified in the supplied lifecycle source.',
+      waste: 'The 17.4% formal collection-and-recycling figure is a global 2020 baseline, not a forecast. A sustainable path would need to improve repair, reuse, and responsible recovery without claiming zero waste.',
+      transparency: 'The supplied source points to disclosure and supply-chain tracing as conditions for judging environmental claims, rather than assuming a renewable-energy claim covers the whole lifecycle.',
       reports: ['Disclosed', 'Traceable', 'Clear'],
       pile: '▰'
     },
     hidden: {
       title: 'Hidden Environmental Costs',
       label: 'Mixed, obscured future',
-      description: 'Some data centers use renewables and efficiency improves, but computing demand still rises and key environmental information remains difficult to find.',
-      energy: 'Some data centers use renewable energy while others rely on fossil fuels. Efficiency improves, but overall demand continues to increase.',
-      resources: 'Consumers see a digital service while mining and manufacturing remain distant and supply chains remain difficult to trace.',
-      waste: 'New technology is visible, but disposal and recycling practices remain hard to trace and largely hidden.',
-      transparency: 'Companies report some sustainability improvements, but important energy-use and supply-chain information remains unavailable.',
+      description: 'In this hypothetical, some operations become more efficient or use renewables while demand grows and supply-chain and energy reporting stays incomplete.',
+      energy: 'Efficiency improves, but total demand may still rise. The 196–400 TWh figure describes all data centers in 2020; without disclosure, AI’s portion is not clear.',
+      resources: 'A digital service can hide the physical chain: minerals and metals, battery and chip manufacture, server assembly, and transport.',
+      waste: 'The global 2020 e-waste baseline is 53.6 million tonnes, with only 17.4% officially collected and recycled. The share caused by AI is not specified in the cited paper.',
+      transparency: 'Partial sustainability reporting can omit total demand or supply-chain details, so an efficiency improvement alone does not establish a lower overall footprint.',
       reports: ['Partial', 'Obscured', 'Incomplete'],
       pile: '▰▰▰'
     }
@@ -39,74 +39,24 @@
 
   var tabs = document.querySelectorAll('.future-tab');
   var landscape = document.getElementById('future-landscape');
-  var score = 0;
-  var visitedFutures = {};
-  var openedCards = {};
-  var exploredStages = {};
-  var selectedDecisions = {};
-  var selectedVote = false;
 
-  function addScore(points, message) {
-    score += points;
-    var scoreElement = document.getElementById('eco-score');
-    if (scoreElement) {
-      scoreElement.textContent = score;
+  document.querySelectorAll('.meter-marks').forEach(function (meter) {
+    var percent = Number(meter.dataset.percent);
+    var wholeMarks = Math.floor(percent);
+    var partialMark = percent - wholeMarks;
+    for (var index = 0; index < 100; index += 1) {
+      var mark = document.createElement('i');
+      if (index < wholeMarks) {
+        mark.className = 'selected';
+      } else if (index === wholeMarks && partialMark > 0) {
+        mark.className = 'partial';
+        mark.style.setProperty('--partial-fill', (partialMark * 100) + '%');
+      }
+      meter.appendChild(mark);
     }
-    var toast = document.getElementById('game-toast');
-    if (toast) {
-      toast.textContent = '+' + points + ' points · ' + message;
-    }
-  }
+  });
 
-  function updateMission() {
-    var mission = document.getElementById('game-mission');
-    var progressText = document.getElementById('game-progress-text');
-    var progressBar = document.getElementById('game-progress-bar');
-    var badge = document.getElementById('game-badge');
-    var futureCount = Object.keys(visitedFutures).length;
-    var cardCount = Object.keys(openedCards).length;
-    var stageCount = Object.keys(exploredStages).length;
-    var decisionCount = Object.keys(selectedDecisions).length;
-
-    var current, currentCount, currentGoal;
-    if (futureCount < 3) {
-      current = 'Mission 1 · Compare all 3 futures';
-      currentCount = futureCount;
-      currentGoal = 3;
-      badge.textContent = '🌱 Explorer';
-    } else if (cardCount < 4) {
-      current = 'Mission 2 · Inspect all 4 impact cards';
-      currentCount = cardCount;
-      currentGoal = 4;
-      badge.textContent = '🔎 Investigator';
-    } else if (stageCount < 5) {
-      current = 'Mission 3 · Trace the 5-stage lifecycle';
-      currentCount = stageCount;
-      currentGoal = 5;
-      badge.textContent = '⛓️ Lifecycle Scout';
-    } else if (decisionCount < 4) {
-      current = 'Mission 4 · Choose 4 stronger policies';
-      currentCount = decisionCount;
-      currentGoal = 4;
-      badge.textContent = '⚖️ Policy Builder';
-    } else if (!selectedVote) {
-      current = 'Final mission · Make your prediction';
-      currentCount = 0;
-      currentGoal = 1;
-      badge.textContent = '🌍 Future Steward';
-    } else {
-      current = 'Mission complete · Future Steward';
-      currentCount = 1;
-      currentGoal = 1;
-      badge.textContent = '🏆 Future Steward';
-    }
-
-    mission.textContent = current;
-    progressText.textContent = currentCount + ' / ' + currentGoal;
-    progressBar.style.width = Math.min(100, (currentCount / currentGoal) * 100) + '%';
-  }
-
-  function setFuture(key, awardProgress) {
+  function setFuture(key) {
     var future = futures[key];
     tabs.forEach(function (tab) {
       var active = tab.dataset.future === key;
@@ -128,15 +78,10 @@
     document.getElementById('report-standard').textContent = future.reports[2];
     document.getElementById('waste-pile').textContent = future.pile;
 
-    if (awardProgress && !visitedFutures[key]) {
-      visitedFutures[key] = true;
-      addScore(10, 'New future unlocked');
-      updateMission();
-    }
   }
 
   tabs.forEach(function (tab) {
-    tab.addEventListener('click', function () { setFuture(tab.dataset.future, true); });
+    tab.addEventListener('click', function () { setFuture(tab.dataset.future); });
     tab.addEventListener('keydown', function (event) {
       if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight' && event.key !== 'ArrowUp' && event.key !== 'ArrowDown') {
         return;
@@ -146,7 +91,7 @@
       var direction = (event.key === 'ArrowRight' || event.key === 'ArrowDown') ? 1 : -1;
       var next = (current + direction + tabs.length) % tabs.length;
       tabs[next].focus();
-      setFuture(tabs[next].dataset.future, true);
+      setFuture(tabs[next].dataset.future);
     });
   });
 
@@ -157,14 +102,6 @@
       button.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
       button.querySelector('.expand-mark').textContent = isOpen ? '+' : '−';
       detail.hidden = isOpen;
-      if (!isOpen) {
-        var cardKey = button.getAttribute('aria-controls');
-        if (!openedCards[cardKey]) {
-          openedCards[cardKey] = true;
-          addScore(10, 'Impact card discovered');
-          updateMission();
-        }
-      }
     });
   });
 
@@ -173,11 +110,6 @@
       document.querySelectorAll('.supply-chain button').forEach(function (item) { item.classList.remove('active'); });
       button.classList.add('active');
       document.getElementById('chain-note').textContent = button.dataset.step + ': consequences may affect ecosystems, workers, communities, and future disposal.';
-      if (!exploredStages[button.dataset.step]) {
-        exploredStages[button.dataset.step] = true;
-        addScore(5, 'Lifecycle stage traced');
-        updateMission();
-      }
     });
   });
 
@@ -211,14 +143,6 @@
     button.addEventListener('click', function () {
       var pressed = button.getAttribute('aria-pressed') === 'true';
       button.setAttribute('aria-pressed', pressed ? 'false' : 'true');
-      var choice = button.dataset.choice;
-      if (!pressed && !selectedDecisions[choice]) {
-        selectedDecisions[choice] = true;
-        addScore(15, 'Policy chosen');
-        updateMission();
-      } else if (pressed && selectedDecisions[choice]) {
-        delete selectedDecisions[choice];
-      }
       updateChain();
     });
   });
@@ -236,46 +160,9 @@
       var reflection = document.getElementById('vote-reflection');
       reflection.textContent = reflections[button.dataset.vote] + ' AI’s environmental future depends on decisions made by technology companies, governments, and consumers.';
       reflection.hidden = false;
-      if (!selectedVote) {
-        selectedVote = true;
-        addScore(25, 'Prediction submitted');
-        updateMission();
-      }
     });
   });
 
-  var resetButton = document.getElementById('game-reset');
-  if (resetButton) {
-    resetButton.addEventListener('click', function () {
-      score = 0;
-      visitedFutures = {};
-      openedCards = {};
-      exploredStages = {};
-      selectedDecisions = {};
-      selectedVote = false;
-      document.getElementById('eco-score').textContent = '0';
-      document.getElementById('game-toast').textContent = 'Game reset. Explore a future to begin.';
-      tabs.forEach(function (tab) { tab.classList.remove('active'); tab.setAttribute('aria-selected', 'false'); tab.setAttribute('tabindex', '-1'); });
-      setFuture('unchecked', false);
-      tabs[0].classList.add('active');
-      tabs[0].setAttribute('aria-selected', 'true');
-      tabs[0].setAttribute('tabindex', '0');
-      document.querySelectorAll('.impact-card-button').forEach(function (card) {
-        card.setAttribute('aria-expanded', 'false');
-        card.querySelector('.expand-mark').textContent = '+';
-        document.getElementById(card.getAttribute('aria-controls')).hidden = true;
-      });
-      document.querySelectorAll('.supply-chain button').forEach(function (stage) { stage.classList.remove('active'); });
-      document.getElementById('chain-note').textContent = 'Select a lifecycle stage to reveal its environmental consequences.';
-      decisions.forEach(function (button) { button.setAttribute('aria-pressed', 'false'); });
-      document.querySelectorAll('.vote-options button').forEach(function (option) { option.setAttribute('aria-checked', 'false'); });
-      document.getElementById('vote-reflection').hidden = true;
-      updateChain();
-      updateMission();
-    });
-  }
-
   setFuture('unchecked');
   updateChain();
-  updateMission();
 })();

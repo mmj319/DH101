@@ -1,8 +1,7 @@
 # Week 12 – AI & Ecology
 
 ## The Artifact
-Describe or embed your artifact here.
-Include images, links, or media as appropriate.
+View the interactive artifact on [the Week 12 webpage](week12.html). It compares three hypothetical AI futures through a changing landscape, lifecycle cards, a side-by-side table, and cause-and-effect decisions.
 
 ## Process Notes
 How did you make this?

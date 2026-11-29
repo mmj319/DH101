@@ -66,14 +66,157 @@
 
 
       <h2>The Artifact</h2>
-      <div class="cute-card" style="margin-bottom: 24px; text-align: center; padding: 36px 20px; border: 2px dashed var(--border-dashed); background: var(--bg-card-alt);">
-        <div style="font-size: 2.5rem; margin-bottom: 10px;">🌱</div>
-        <h3 style="margin: 0 0 8px; color: var(--primary-deep);">AI & Ecology Artifact</h3>
-        <p style="color: var(--text-muted); max-width: 520px; margin: 0 auto 18px; font-size: 0.95rem;">
-          Describe or embed your critical artifact here. Include images, interactive embeds, code blocks, or links as appropriate.
-        </p>
-        <span class="badge badge-pink" style="font-size: 0.85rem;">✨ Media &amp; Project Showcase Area</span>
-      </div>
+      <section class="future-experience" aria-labelledby="future-title">
+        <header class="future-hero">
+          <div>
+            <p class="future-kicker">An interactive ecological future</p>
+            <h3 id="future-title">The Environmental Future of AI: Three Possible Paths</h3>
+            <p>These are hypothetical possibilities, not predictions. Explore the full lifecycle of AI—from mineral extraction to hardware disposal.</p>
+          </div>
+          <div class="future-legend" aria-label="Impact key">
+            <span><i class="impact-dot high"></i> More pressure</span>
+            <span><i class="impact-dot mixed"></i> Mixed outcome</span>
+            <span><i class="impact-dot low"></i> Lower pressure</span>
+          </div>
+        </header>
+
+        <div class="future-tabs" role="tablist" aria-label="Possible AI futures">
+          <button type="button" class="future-tab active" role="tab" aria-selected="true" aria-controls="future-landscape" tabindex="0" data-future="unchecked">
+            <span class="tab-number">01</span><span><strong>Unchecked Expansion</strong><small>Growth without limits</small></span>
+          </button>
+          <button type="button" class="future-tab" role="tab" aria-selected="false" aria-controls="future-landscape" tabindex="-1" data-future="sustainable">
+            <span class="tab-number">02</span><span><strong>Sustainable Development</strong><small>Efficiency + accountability</small></span>
+          </button>
+          <button type="button" class="future-tab" role="tab" aria-selected="false" aria-controls="future-landscape" tabindex="-1" data-future="hidden">
+            <span class="tab-number">03</span><span><strong>Hidden Environmental Costs</strong><small>Progress with missing information</small></span>
+          </button>
+        </div>
+
+        <div id="future-landscape" class="future-landscape unchecked" role="tabpanel" aria-live="polite">
+          <div class="landscape-sky" aria-hidden="true"><span class="sun"></span><span class="cloud c1"></span><span class="cloud c2"></span></div>
+          <div class="landscape-copy">
+            <span id="landscape-label">High pressure future</span>
+            <h4 id="landscape-title">Unchecked AI Expansion</h4>
+            <p id="landscape-description">AI demand grows, fossil-fuel electricity remains important, hardware is replaced quickly, and public disclosures stay limited.</p>
+          </div>
+          <div class="landscape-scene" aria-hidden="true">
+            <div class="mine">⛏</div><div class="datacenter"><i></i><i></i><i></i></div>
+            <div class="power-lines"><i></i><i></i><i></i></div><div class="ewaste">▰</div>
+          </div>
+        </div>
+
+        <div class="category-grid" aria-label="Environmental impact categories">
+          <article class="impact-card">
+            <button type="button" class="impact-card-button" aria-expanded="false" aria-controls="energy-detail">
+              <span class="impact-icon">⚡</span><span><small>A. ENERGY</small><strong>Electricity &amp; Power</strong></span><span class="expand-mark">+</span>
+            </button>
+            <div id="energy-detail" class="impact-detail" hidden>
+              <p id="energy-text">Growing AI demand requires more computing infrastructure. Data centers rely heavily on fossil-fuel electricity.</p>
+              <div class="energy-visual" aria-label="Illustrated data center energy sources">
+                <div class="mini-dc fossil"><span>Fossil fuels</span><i></i></div>
+                <div class="mini-dc renewable"><span>Renewables</span><i></i></div>
+                <div class="mini-dc mixed"><span>Mixed</span><i></i></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="impact-card">
+            <button type="button" class="impact-card-button" aria-expanded="false" aria-controls="resource-detail">
+              <span class="impact-icon">◇</span><span><small>B. RESOURCES</small><strong>Minerals &amp; Extraction</strong></span><span class="expand-mark">+</span>
+            </button>
+            <div id="resource-detail" class="impact-detail" hidden>
+              <p id="resource-text">Demand for AI hardware drives continued extraction of minerals and metals, affecting ecosystems and communities.</p>
+              <ol class="supply-chain" aria-label="AI hardware lifecycle">
+                <li><button type="button" data-step="Minerals are extracted">1. Mine</button></li>
+                <li><button type="button" data-step="Materials are processed and manufactured">2. Make</button></li>
+                <li><button type="button" data-step="Components become servers and chips">3. Build</button></li>
+                <li><button type="button" data-step="Equipment is transported to data centers">4. Move</button></li>
+                <li><button type="button" data-step="Old equipment requires replacement or disposal">5. Replace</button></li>
+              </ol>
+              <p id="chain-note" class="chain-note" aria-live="polite">Select a lifecycle stage to reveal its environmental consequences.</p>
+            </div>
+          </article>
+
+          <article class="impact-card">
+            <button type="button" class="impact-card-button" aria-expanded="false" aria-controls="waste-detail">
+              <span class="impact-icon">♻</span><span><small>C. WASTE</small><strong>Electronic Waste</strong></span><span class="expand-mark">+</span>
+            </button>
+            <div id="waste-detail" class="impact-detail" hidden>
+              <p id="waste-text">Rapid hardware replacement creates growing piles of discarded equipment, while valuable materials can be lost.</p>
+              <div class="waste-visual"><span>Outdated hardware</span><b id="waste-pile">▰▰▰▰▰</b></div>
+            </div>
+          </article>
+
+          <article class="impact-card">
+            <button type="button" class="impact-card-button" aria-expanded="false" aria-controls="transparency-detail">
+              <span class="impact-icon">◉</span><span><small>D. ACCOUNTABILITY</small><strong>Corporate Transparency</strong></span><span class="expand-mark">+</span>
+            </button>
+            <div id="transparency-detail" class="impact-detail" hidden>
+              <p id="transparency-text">Environmental disclosures are limited, making energy use and resource impacts difficult to assess.</p>
+              <div class="dashboard" aria-label="Environmental reporting dashboard">
+                <div><span>Energy use</span><b id="report-energy">Unreported</b></div>
+                <div><span>Supply chain</span><b id="report-supply">Unclear</b></div>
+                <div><span>Standards</span><b id="report-standard">Limited</b></div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <section class="comparison-section" aria-labelledby="comparison-title">
+          <div class="section-heading"><p class="future-kicker">Direct comparison</p><h4 id="comparison-title">Three futures, side by side</h4></div>
+          <div class="comparison-table" role="table" aria-label="Comparison of three AI futures">
+            <div class="comparison-row comparison-header" role="row">
+              <div role="columnheader">Environmental factor</div>
+              <div role="columnheader"><span class="future-swatch unchecked">01</span> Unchecked</div>
+              <div role="columnheader"><span class="future-swatch sustainable">02</span> Sustainable</div>
+              <div role="columnheader"><span class="future-swatch hidden">03</span> Hidden costs</div>
+            </div>
+            <div class="comparison-row" role="row"><div role="rowheader"><strong>⚡ Energy</strong></div><div>Growing demand; fossil fuels</div><div>Renewables + efficiency</div><div>Mixed energy sources</div></div>
+            <div class="comparison-row" role="row"><div role="rowheader"><strong>◇ Resources</strong></div><div>Continued intensive extraction</div><div>Responsible sourcing + reuse</div><div>Complex, concealed supply chains</div></div>
+            <div class="comparison-row" role="row"><div role="rowheader"><strong>♻ Waste</strong></div><div>Increasing e-waste</div><div>Repair + recycling</div><div>Disposal is difficult to trace</div></div>
+            <div class="comparison-row" role="row"><div role="rowheader"><strong>◉ Transparency</strong></div><div>Limited accountability</div><div>Public reporting</div><div>Partial disclosure</div></div>
+          </div>
+        </section>
+
+        <section class="cause-section" aria-labelledby="cause-title">
+          <div class="section-heading">
+            <p class="future-kicker">Cause &amp; effect</p><h4 id="cause-title">What changes the chain?</h4>
+            <p>Efficiency alone does not guarantee sustainability if AI demand grows faster than efficiency improves.</p>
+          </div>
+          <div class="decision-controls" role="group" aria-label="Select development decisions">
+            <button type="button" class="decision-toggle" aria-pressed="true" data-choice="demand"><span>Demand</span><strong>Continues growing</strong></button>
+            <button type="button" class="decision-toggle" aria-pressed="false" data-choice="efficiency"><span>Efficiency</span><strong>Improves</strong></button>
+            <button type="button" class="decision-toggle" aria-pressed="false" data-choice="energy"><span>Electricity</span><strong>Uses renewables</strong></button>
+            <button type="button" class="decision-toggle" aria-pressed="false" data-choice="sourcing"><span>Sourcing</span><strong>Becomes responsible</strong></button>
+            <button type="button" class="decision-toggle" aria-pressed="false" data-choice="recycling"><span>Hardware</span><strong>Is repaired &amp; reused</strong></button>
+          </div>
+          <div class="cause-chain" aria-label="Cause and effect chain">
+            <span>AI demand</span><b>→</b><span>Infrastructure</span><b>→</b><span>Electricity + hardware</span><b>→</b><span>Extraction + waste</span><b>→</b><span id="chain-outcome" class="chain-outcome">Environmental pressure rises</span>
+          </div>
+          <p id="cause-explanation" class="cause-explanation" aria-live="polite">Without stronger efficiency, cleaner energy, responsible sourcing, and recycling, continued demand increases environmental pressure.</p>
+        </section>
+
+        <section class="final-choice" aria-labelledby="choice-title">
+          <p class="future-kicker">Final decision</p><h4 id="choice-title">“What kind of AI future are we creating?”</h4>
+          <p>Select the future you believe is most likely.</p>
+          <div class="vote-options" role="radiogroup" aria-label="Which future is most likely">
+            <button type="button" role="radio" aria-checked="false" data-vote="Unchecked Expansion">Unchecked expansion</button>
+            <button type="button" role="radio" aria-checked="false" data-vote="Sustainable Development">Sustainable development</button>
+            <button type="button" role="radio" aria-checked="false" data-vote="Hidden Environmental Costs">Hidden environmental costs</button>
+          </div>
+          <div id="vote-reflection" class="vote-reflection" hidden aria-live="polite"></div>
+        </section>
+
+        <footer class="future-sources">
+          <strong>Research foundation</strong>
+          <p>AI’s impact includes minerals, batteries, manufacturing, transportation, electricity, computing infrastructure, and hardware disposal.</p>
+          <ul>
+            <li><a href="https://doi.org/10.21202/jdtl.2023.40" target="_blank" rel="noopener noreferrer">Source DOI: 10.21202/jdtl.2023.40 ↗</a></li>
+            <li><a href="https://search.informit.org/doi/pdf/10.3316/informit.T2025123000001800420215971" target="_blank" rel="noopener noreferrer">Source PDF ↗</a></li>
+          </ul>
+          <p class="closing-line">AI may exist in the digital world, but its environmental consequences are very real.</p>
+        </footer>
+      </section>
 
       <h2>Process Notes</h2>
       <div class="cute-card" style="margin-bottom: 24px;">
@@ -132,6 +275,7 @@
       <p><small>© 2026 Madison Jensen • Denison University • Digital Humanities 101</small></p>
     </div>
   </footer>
+  <script src="../assets/js/ai-futures.js"></script>
   <script src="../assets/js/theme.js"></script>
 </body>
 </html>

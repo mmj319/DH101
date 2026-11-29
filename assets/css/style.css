@@ -1088,7 +1088,7 @@ a:hover {
 .energy-units { display:grid;grid-template-columns:repeat(10,minmax(8px,1fr));gap:4px;margin:9px 0; }
 .energy-units i { height:22px;border-radius:4px;background:var(--border-soft); }
 .energy-units i.cooling-unit { background:#438caa; }
-.evidence-citation { margin-top:12px!important;font-size:.73rem!important;color:var(--text-muted); }
+.evidence-citation { margin-top:12px!important;font-size:.73rem;color:var(--text-muted); }
 .evidence-limit { margin:14px 0 0;padding:12px 14px;border-left:4px solid var(--primary-pink);border-radius:0 10px 10px 0;background:var(--bg-card);font-size:.82rem; }
 .more-than-human { margin:26px 0 34px;padding:22px;border:1px solid var(--border-soft);border-radius:var(--radius-lg);background:linear-gradient(135deg,var(--pastel-mint),var(--bg-card)); }
 .more-than-human-heading { max-width:760px; }
@@ -1214,6 +1214,42 @@ a:hover {
   .future-sources { line-height:1.55; }
   .future-sources a { overflow-wrap:anywhere; }
 }
+
+.week12-page { font-size:1.125rem; }
+.week12-page .future-experience p,
+.week12-page .future-experience li,
+.week12-page .future-experience .impact-detail,
+.week12-page .future-experience .evidence-limit,
+.week12-page .future-experience .more-than-human-takeaway,
+.week12-page .future-experience .future-sources,
+.week12-page .future-experience .cause-explanation { font-size:1.05rem; }
+.week12-page .future-experience .future-kicker,
+.week12-page .future-experience .evidence-label,
+.week12-page .future-experience .meter-caption,
+.week12-page .future-experience .hundred-meter>small,
+.week12-page .future-experience .cooling-meter>small,
+.week12-page .future-experience .evidence-citation,
+.week12-page .future-experience .material-route strong,
+.week12-page .future-experience .material-route small,
+.week12-page .future-experience .future-legend,
+.week12-page .future-experience .future-tab small,
+.week12-page .future-experience .tab-number,
+.week12-page .future-experience .landscape-copy span,
+.week12-page .future-experience .impact-card-button small,
+.week12-page .future-experience .mini-dc,
+.week12-page .future-experience .supply-chain button,
+.week12-page .future-experience .waste-visual span,
+.week12-page .future-experience .dashboard div,
+.week12-page .future-experience .comparison-row>div,
+.week12-page .future-experience .decision-toggle span,
+.week12-page .future-experience .decision-toggle strong,
+.week12-page .future-experience .cause-chain span,
+.week12-page .future-experience .vote-options button { font-size:1rem; }
+.week12-page .future-experience .future-tab,
+.week12-page .future-experience .vote-options button { font-family:inherit; }
+.week12-page .future-experience .impact-card-button { font:inherit; }
+.week12-page .future-experience .impact-card-button strong { font-size:1.1rem; }
+.week12-page .future-experience .evidence-number small { font-size:.58em; }
 
 @media (hover:none), (pointer:coarse) {
   .future-tab,

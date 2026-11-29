@@ -12,7 +12,7 @@ This site documents my critical making this semester, with reflections, projects
 - 🌸 **[About Me](pages/about.md)**
 - ♿ **[Accessibility Statement](pages/accessibility.md)**
 - 🤖 **[How I Use AI](pages/how-i-use-ai.md)**
-- 🌱 **[Sustainability & Ethics](pages/sustainability.md)**
+- 🌱 **[Sustainability & Ethics](pages/sustainability.html)**
 - 📝 **[Markdown Guide](pages/markdown-guide.md)**
 
 ## 💻 Coursework

@@ -69,7 +69,7 @@
       <section class="future-experience" aria-labelledby="future-title">
         <header class="future-hero">
           <div>
-            <p class="future-kicker">An interactive ecological future</p>
+            <p class="future-kicker">Mission: build a lower-pressure AI future</p>
             <h3 id="future-title">The Environmental Future of AI: Three Possible Paths</h3>
             <p>These are hypothetical possibilities, not predictions. Explore the full lifecycle of AI—from mineral extraction to hardware disposal.</p>
           </div>
@@ -79,6 +79,26 @@
             <span><i class="impact-dot low"></i> Lower pressure</span>
           </div>
         </header>
+
+        <div class="game-hud" aria-label="Game progress">
+          <div class="game-score">
+            <span>Eco score</span>
+            <strong id="eco-score">0</strong>
+          </div>
+          <div class="game-progress">
+            <div class="game-progress-heading">
+              <span id="game-mission">Mission 1 · Compare all 3 futures</span>
+              <span id="game-progress-text">0 / 3</span>
+            </div>
+            <div class="game-progress-track" aria-hidden="true"><i id="game-progress-bar"></i></div>
+          </div>
+          <div class="game-streak">
+            <span>Badge</span>
+            <strong id="game-badge">🌱 Explorer</strong>
+          </div>
+          <button type="button" id="game-reset" class="game-reset" aria-label="Reset game progress">↻ Reset</button>
+        </div>
+        <p id="game-toast" class="game-toast" aria-live="polite">Explore a future to begin.</p>
 
         <div class="future-tabs" role="tablist" aria-label="Possible AI futures">
           <button type="button" class="future-tab active" role="tab" aria-selected="true" aria-controls="future-landscape" tabindex="0" data-future="unchecked">
@@ -184,7 +204,7 @@
             <p>Efficiency alone does not guarantee sustainability if AI demand grows faster than efficiency improves.</p>
           </div>
           <div class="decision-controls" role="group" aria-label="Select development decisions">
-            <button type="button" class="decision-toggle" aria-pressed="true" data-choice="demand"><span>Demand</span><strong>Continues growing</strong></button>
+            <button type="button" class="decision-toggle" aria-pressed="false" data-choice="demand"><span>Demand</span><strong>Is actively managed</strong></button>
             <button type="button" class="decision-toggle" aria-pressed="false" data-choice="efficiency"><span>Efficiency</span><strong>Improves</strong></button>
             <button type="button" class="decision-toggle" aria-pressed="false" data-choice="energy"><span>Electricity</span><strong>Uses renewables</strong></button>
             <button type="button" class="decision-toggle" aria-pressed="false" data-choice="sourcing"><span>Sourcing</span><strong>Becomes responsible</strong></button>

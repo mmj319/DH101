@@ -39,8 +39,74 @@
 
   var tabs = document.querySelectorAll('.future-tab');
   var landscape = document.getElementById('future-landscape');
+  var score = 0;
+  var visitedFutures = {};
+  var openedCards = {};
+  var exploredStages = {};
+  var selectedDecisions = {};
+  var selectedVote = false;
 
-  function setFuture(key) {
+  function addScore(points, message) {
+    score += points;
+    var scoreElement = document.getElementById('eco-score');
+    if (scoreElement) {
+      scoreElement.textContent = score;
+    }
+    var toast = document.getElementById('game-toast');
+    if (toast) {
+      toast.textContent = '+' + points + ' points · ' + message;
+    }
+  }
+
+  function updateMission() {
+    var mission = document.getElementById('game-mission');
+    var progressText = document.getElementById('game-progress-text');
+    var progressBar = document.getElementById('game-progress-bar');
+    var badge = document.getElementById('game-badge');
+    var futureCount = Object.keys(visitedFutures).length;
+    var cardCount = Object.keys(openedCards).length;
+    var stageCount = Object.keys(exploredStages).length;
+    var decisionCount = Object.keys(selectedDecisions).length;
+
+    var current, currentCount, currentGoal;
+    if (futureCount < 3) {
+      current = 'Mission 1 · Compare all 3 futures';
+      currentCount = futureCount;
+      currentGoal = 3;
+      badge.textContent = '🌱 Explorer';
+    } else if (cardCount < 4) {
+      current = 'Mission 2 · Inspect all 4 impact cards';
+      currentCount = cardCount;
+      currentGoal = 4;
+      badge.textContent = '🔎 Investigator';
+    } else if (stageCount < 5) {
+      current = 'Mission 3 · Trace the 5-stage lifecycle';
+      currentCount = stageCount;
+      currentGoal = 5;
+      badge.textContent = '⛓️ Lifecycle Scout';
+    } else if (decisionCount < 4) {
+      current = 'Mission 4 · Choose 4 stronger policies';
+      currentCount = decisionCount;
+      currentGoal = 4;
+      badge.textContent = '⚖️ Policy Builder';
+    } else if (!selectedVote) {
+      current = 'Final mission · Make your prediction';
+      currentCount = 0;
+      currentGoal = 1;
+      badge.textContent = '🌍 Future Steward';
+    } else {
+      current = 'Mission complete · Future Steward';
+      currentCount = 1;
+      currentGoal = 1;
+      badge.textContent = '🏆 Future Steward';
+    }
+
+    mission.textContent = current;
+    progressText.textContent = currentCount + ' / ' + currentGoal;
+    progressBar.style.width = Math.min(100, (currentCount / currentGoal) * 100) + '%';
+  }
+
+  function setFuture(key, awardProgress) {
     var future = futures[key];
     tabs.forEach(function (tab) {
       var active = tab.dataset.future === key;
@@ -61,10 +127,16 @@
     document.getElementById('report-supply').textContent = future.reports[1];
     document.getElementById('report-standard').textContent = future.reports[2];
     document.getElementById('waste-pile').textContent = future.pile;
+
+    if (awardProgress && !visitedFutures[key]) {
+      visitedFutures[key] = true;
+      addScore(10, 'New future unlocked');
+      updateMission();
+    }
   }
 
   tabs.forEach(function (tab) {
-    tab.addEventListener('click', function () { setFuture(tab.dataset.future); });
+    tab.addEventListener('click', function () { setFuture(tab.dataset.future, true); });
     tab.addEventListener('keydown', function (event) {
       if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight' && event.key !== 'ArrowUp' && event.key !== 'ArrowDown') {
         return;
@@ -74,7 +146,7 @@
       var direction = (event.key === 'ArrowRight' || event.key === 'ArrowDown') ? 1 : -1;
       var next = (current + direction + tabs.length) % tabs.length;
       tabs[next].focus();
-      setFuture(tabs[next].dataset.future);
+      setFuture(tabs[next].dataset.future, true);
     });
   });
 
@@ -85,6 +157,14 @@
       button.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
       button.querySelector('.expand-mark').textContent = isOpen ? '+' : '−';
       detail.hidden = isOpen;
+      if (!isOpen) {
+        var cardKey = button.getAttribute('aria-controls');
+        if (!openedCards[cardKey]) {
+          openedCards[cardKey] = true;
+          addScore(10, 'Impact card discovered');
+          updateMission();
+        }
+      }
     });
   });
 
@@ -93,12 +173,15 @@
       document.querySelectorAll('.supply-chain button').forEach(function (item) { item.classList.remove('active'); });
       button.classList.add('active');
       document.getElementById('chain-note').textContent = button.dataset.step + ': consequences may affect ecosystems, workers, communities, and future disposal.';
+      if (!exploredStages[button.dataset.step]) {
+        exploredStages[button.dataset.step] = true;
+        addScore(5, 'Lifecycle stage traced');
+        updateMission();
+      }
     });
   });
 
   var decisions = document.querySelectorAll('.decision-toggle');
-  var demand = document.querySelector('[data-choice="demand"]');
-
   function updateChain() {
     var active = {};
     decisions.forEach(function (button) { active[button.dataset.choice] = button.getAttribute('aria-pressed') === 'true'; });
@@ -107,17 +190,17 @@
     var explanation = document.getElementById('cause-explanation');
     outcome.className = 'chain-outcome';
 
-    var improvements = Object.keys(active).filter(function (key) { return key !== 'demand' && active[key]; }).length;
+    var improvements = Object.keys(active).filter(function (key) { return active[key]; }).length;
 
-    if (active.demand && improvements < 2) {
+    if (improvements < 2) {
       outcome.textContent = 'Environmental pressure rises';
       outcome.classList.add('risky');
       explanation.textContent = 'Continued demand adds more computing infrastructure and hardware requirements. Efficiency or cleaner energy alone may not fully reduce total consumption.';
-    } else if (improvements >= 2 && improvements < 4) {
+    } else if (improvements < 5) {
       outcome.textContent = 'Pressure can be reduced';
       outcome.classList.add('balanced');
       explanation.textContent = 'Clean energy, efficiency, responsible sourcing, and reuse can change the chain—but several choices work together to limit total impacts.';
-    } else if (improvements === 4) {
+    } else {
       outcome.textContent = 'A lower-pressure future';
       outcome.classList.add('strong');
       explanation.textContent = 'Managing demand, improving efficiency, using renewables, sourcing responsibly, and repairing hardware can reduce environmental pressure across AI’s lifecycle.';
@@ -126,12 +209,16 @@
 
   decisions.forEach(function (button) {
     button.addEventListener('click', function () {
-      if (button === demand) {
-        button.setAttribute('aria-pressed', 'true');
-        return;
-      }
       var pressed = button.getAttribute('aria-pressed') === 'true';
       button.setAttribute('aria-pressed', pressed ? 'false' : 'true');
+      var choice = button.dataset.choice;
+      if (!pressed && !selectedDecisions[choice]) {
+        selectedDecisions[choice] = true;
+        addScore(15, 'Policy chosen');
+        updateMission();
+      } else if (pressed && selectedDecisions[choice]) {
+        delete selectedDecisions[choice];
+      }
       updateChain();
     });
   });
@@ -149,9 +236,46 @@
       var reflection = document.getElementById('vote-reflection');
       reflection.textContent = reflections[button.dataset.vote] + ' AI’s environmental future depends on decisions made by technology companies, governments, and consumers.';
       reflection.hidden = false;
+      if (!selectedVote) {
+        selectedVote = true;
+        addScore(25, 'Prediction submitted');
+        updateMission();
+      }
     });
   });
 
+  var resetButton = document.getElementById('game-reset');
+  if (resetButton) {
+    resetButton.addEventListener('click', function () {
+      score = 0;
+      visitedFutures = {};
+      openedCards = {};
+      exploredStages = {};
+      selectedDecisions = {};
+      selectedVote = false;
+      document.getElementById('eco-score').textContent = '0';
+      document.getElementById('game-toast').textContent = 'Game reset. Explore a future to begin.';
+      tabs.forEach(function (tab) { tab.classList.remove('active'); tab.setAttribute('aria-selected', 'false'); tab.setAttribute('tabindex', '-1'); });
+      setFuture('unchecked', false);
+      tabs[0].classList.add('active');
+      tabs[0].setAttribute('aria-selected', 'true');
+      tabs[0].setAttribute('tabindex', '0');
+      document.querySelectorAll('.impact-card-button').forEach(function (card) {
+        card.setAttribute('aria-expanded', 'false');
+        card.querySelector('.expand-mark').textContent = '+';
+        document.getElementById(card.getAttribute('aria-controls')).hidden = true;
+      });
+      document.querySelectorAll('.supply-chain button').forEach(function (stage) { stage.classList.remove('active'); });
+      document.getElementById('chain-note').textContent = 'Select a lifecycle stage to reveal its environmental consequences.';
+      decisions.forEach(function (button) { button.setAttribute('aria-pressed', 'false'); });
+      document.querySelectorAll('.vote-options button').forEach(function (option) { option.setAttribute('aria-checked', 'false'); });
+      document.getElementById('vote-reflection').hidden = true;
+      updateChain();
+      updateMission();
+    });
+  }
+
   setFuture('unchecked');
   updateChain();
+  updateMission();
 })();

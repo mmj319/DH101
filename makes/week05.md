@@ -1,7 +1,7 @@
 # Week 5 – GIF & Remix Culture
 
 ## The Artifact
-![Animated GIF](../assets/images/image1.gif)
+<img src="../assets/images/image1.gif" alt="GIF depicting a laptop and a hand writing in a notebook" style="display:block; width:100%; max-width:800px; height:auto; margin:24px auto;">
 
 ## Process Notes
 How did you make this?

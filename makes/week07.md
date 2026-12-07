@@ -1,8 +1,7 @@
 # Week 7 – Mapping AI Worlds
 
 ## The Artifact
-Describe or embed your artifact here.
-Include images, links, or media as appropriate.
+<iframe src="https://www.google.com/maps/d/embed?mid=1tkqW1eXzbYS5GErRY8mH8DjbhP18R9Y&ll=2.226850645350517%2C0&z=2" width="100%" height="600" style="border:0;" allowfullscreen loading="lazy" title="Interactive map of Mapping AI Worlds"></iframe>
 
 ## Process Notes
 How did you make this?

@@ -1,8 +1,9 @@
 # Week 11 – AI & Labor
 
 ## The Artifact
-Describe or embed your artifact here.
-Include images, links, or media as appropriate.
+<iframe src="../assets/documents/ai-and-labor-infographic.pdf" width="100%" height="800" style="border:0;" loading="lazy" title="AI and Labor infographic PDF"></iframe>
+
+[Open or download the AI and Labor infographic](../assets/documents/ai-and-labor-infographic.pdf)
 
 ## Process Notes
 How did you make this?

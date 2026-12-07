@@ -1,8 +1,7 @@
 # Week 13 – Futures of AI & Humanity
 
 ## The Artifact
-Describe or embed your artifact here.
-Include images, links, or media as appropriate.
+![A futuristic digital letter from a grandmother to her grandchild, reflecting on AI, technology, and the natural world.](../assets/images/ai-futures-letter.png)
 
 ## Process Notes
 How did you make this?

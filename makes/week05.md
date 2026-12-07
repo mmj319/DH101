@@ -1,9 +1,7 @@
 # Week 5 – GIF & Remix Culture
 
 ## The Artifact
-<iframe style='width: 567px; height: 513px;' src='https://voyant-tools.org/tool/Cirrus/?visible=25&corpus=53f986b679ab667d278824424b049b7e'></iframe>
-
-<iframe style='width: 567px; height: 513px;' src='https://voyant-tools.org/tool/Trends/?query=old&query=night&query=louder&query=heard&query=eye&mode=document&corpus=53f986b679ab667d278824424b049b7e'></iframe>
+![Animated GIF](../assets/images/image1.gif)
 
 ## Process Notes
 How did you make this?

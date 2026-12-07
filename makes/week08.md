@@ -1,8 +1,7 @@
 # Week 8 – Networks of Knowledge & Power
 
 ## The Artifact
-Describe or embed your artifact here.
-Include images, links, or media as appropriate.
+<iframe src="https://embed.kumu.io/134d5bcbb910c248afb5b75ba7ae64fb" width="100%" height="600" style="border:0;" allowfullscreen loading="lazy" title="Interactive Kumu network map of knowledge and power"></iframe>
 
 ## Process Notes
 How did you make this?

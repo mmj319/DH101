@@ -515,6 +515,11 @@ a:hover {
   box-shadow: 0 16px 36px rgba(220, 100, 140, 0.25);
 }
 
+.network-map-frame,
+.network-map-frame:hover {
+  transform: none;
+}
+
 .washi-tape {
   position: absolute;
   top: -14px;

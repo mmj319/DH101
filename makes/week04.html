@@ -74,7 +74,9 @@
         <div class="polaroid-frame" style="padding: 16px 16px 22px 16px; transform: rotate(-0.5deg);">
           <div class="washi-tape" style="background: rgba(220, 242, 231, 0.75); left: 38%;"></div>
           <div class="polaroid-img-box" style="margin-bottom: 14px;">
-            <img src="../assets/images/campus-lunch-comic.png" alt="What's for Lunch? – Campus dining comic strip created with ChatGPT, Procreate, and Canva" style="max-height: 800px; object-fit: contain; margin: 0 auto; display: block;">
+            <button type="button" class="image-lightbox-trigger" data-image-lightbox-trigger aria-label="Enlarge the What's for Lunch comic">
+              <img src="../assets/images/campus-lunch-comic.png" alt="What's for Lunch? – Campus dining comic strip created with ChatGPT, Procreate, and Canva" style="max-height: 800px; object-fit: contain; margin: 0 auto; display: block;">
+            </button>
           </div>
           <div class="polaroid-caption" style="text-align: center;">
             <span style="font-size: 1.1rem; font-weight: 700;">🥪 "What's for Lunch?" — 6-Panel Comic Strip</span>
@@ -155,6 +157,13 @@
       <p><small>© 2026 Madison Jensen • Denison University • Digital Humanities 101</small></p>
     </div>
   </footer>
+  <dialog class="image-lightbox" data-image-lightbox aria-label="Enlarged artwork">
+    <div class="image-lightbox-inner">
+      <button type="button" class="btn-cute btn-primary image-lightbox-close" data-image-lightbox-close>← Back to make</button>
+      <img class="image-lightbox-image" data-image-lightbox-image alt="">
+    </div>
+  </dialog>
+  <script src="../assets/js/image-lightbox.js"></script>
   <script src="../assets/js/theme.js"></script>
 </body>
 </html>

@@ -570,9 +570,10 @@ a:hover {
 }
 
 .image-lightbox {
-  width: fit-content;
-  max-width: 96vw;
-  max-height: 96vh;
+  width: min(92vw, 1100px);
+  max-width: 92vw;
+  max-height: 85vh;
+  overflow: auto;
   margin: auto;
   padding: 16px;
   border: 1px solid var(--border-soft);
@@ -587,14 +588,15 @@ a:hover {
 
 .image-lightbox-inner {
   display: flex;
-  max-width: 100%;
-  max-height: calc(96vh - 32px);
+  width: 100%;
+  max-height: calc(85vh - 32px);
   flex-direction: column;
-  align-items: flex-end;
+  align-items: center;
   gap: 12px;
 }
 
 .image-lightbox-close {
+  align-self: flex-end;
   flex: none;
 }
 
@@ -602,8 +604,8 @@ a:hover {
   display: block;
   width: auto;
   height: auto;
-  max-width: calc(96vw - 34px);
-  max-height: calc(96vh - 96px);
+  max-width: 100%;
+  max-height: calc(85vh - 96px);
   object-fit: contain;
 }
 

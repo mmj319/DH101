@@ -461,6 +461,11 @@ a:hover {
   margin-bottom: 42px;
 }
 
+#makes-hub,
+#reflections-hub {
+  scroll-margin-top: 10rem;
+}
+
 .section-header {
   display: flex;
   align-items: center;
@@ -510,6 +515,18 @@ a:hover {
 @media (max-width: 768px) {
   .dog-grid {
     grid-template-columns: 1fr;
+  }
+
+  #makes-hub,
+  #reflections-hub {
+    scroll-margin-top: 17rem;
+  }
+}
+
+@media (max-width: 350px) {
+  #makes-hub,
+  #reflections-hub {
+    scroll-margin-top: 20rem;
   }
 }
 

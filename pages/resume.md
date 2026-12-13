@@ -6,7 +6,7 @@ description: "Resume of Madison Jensen – Denison University '29"
 
 # Madison Jensen 📄✨
 
-**Springfield, PA 19064** • **(any pronouns)** • **jensen_m1@denison.edu** • **484-432-4392**
+**Springfield, PA 19064** • **(any pronouns)** • **jensen_m1@denison.edu**
 
 [Print / View Interactive Version on Homepage](../index.html#resume)
 

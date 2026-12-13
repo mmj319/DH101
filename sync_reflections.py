@@ -48,8 +48,8 @@ def parse_reflection_md(filepath):
     return prompt, paragraphs
 
 def build_reflection_html(week_id, num, prompt, paragraphs, prev_week, next_week):
-    prev_top = f'<a href="{prev_week}.html" class="btn-cute btn-secondary" style="font-size: 0.85rem; padding: 6px 14px;">← Week {int(prev_week[-2:])}</a>' if prev_week else '<span style="font-size: 0.85rem; color: var(--text-muted); opacity: 0.5;">← First Week</span>'
-    next_top = f'<a href="{next_week}.html" class="btn-cute btn-secondary" style="font-size: 0.85rem; padding: 6px 14px;">Week {int(next_week[-2:])} →</a>' if next_week else '<span style="font-size: 0.85rem; color: var(--text-muted); opacity: 0.5;">Final Week →</span>'
+    prev_top = f'<a href="{prev_week}.html" class="btn-cute btn-secondary" style="font-size: 0.85rem; padding: 6px 14px;">← Week {int(prev_week[-2:])}</a>' if prev_week else '<span style="font-size: 0.85rem; color: var(--text-muted);">← First Week</span>'
+    next_top = f'<a href="{next_week}.html" class="btn-cute btn-secondary" style="font-size: 0.85rem; padding: 6px 14px;">Week {int(next_week[-2:])} →</a>' if next_week else ''
 
     prev_bottom = f'<a href="{prev_week}.html" class="btn-cute btn-secondary">← Week {int(prev_week[-2:])}</a>' if prev_week else '<div></div>'
     next_bottom = f'<a href="{next_week}.html" class="btn-cute btn-secondary">Week {int(next_week[-2:])} →</a>' if next_week else '<div></div>'

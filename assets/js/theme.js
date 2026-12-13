@@ -7,6 +7,7 @@
   'use strict';
 
   var THEME_KEY = 'maddie_space_theme';
+  var themeApplyToken = 0;
 
   function getPreferredTheme() {
     try {
@@ -38,8 +39,18 @@
   }
 
   function applyTheme(theme) {
-    document.documentElement.setAttribute('data-theme', theme);
+    var root = document.documentElement;
+    var applyToken = ++themeApplyToken;
+    root.classList.add('theme-switching');
+    root.setAttribute('data-theme', theme);
     updateToggleButtons(theme);
+    window.requestAnimationFrame(function () {
+      window.requestAnimationFrame(function () {
+        if (applyToken === themeApplyToken) {
+          root.classList.remove('theme-switching');
+        }
+      });
+    });
   }
 
   window.toggleTheme = function () {

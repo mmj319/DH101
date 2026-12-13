@@ -19,7 +19,8 @@
 </head>
 <body>
   <!-- Navigation Header -->
-  <nav class="cute-nav">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <nav class="cute-nav" aria-label="Main navigation">
     <div class="cute-nav-inner">
       <a href="../index.html" class="cute-brand" aria-label="Maddie's Space - Return to Home">
         <span class="brand-sparkle" aria-hidden="true">✨</span> Maddie's Space 🌸
@@ -37,7 +38,7 @@
     </div>
   </nav>
 
-  <main class="container">
+  <main id="main-content" class="container">
     <article class="markdown-content">
       <div style="text-align: center; margin-bottom: 24px;">
         <div style="display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-bottom: 12px;">
@@ -74,7 +75,7 @@
         <div class="polaroid-frame" style="padding: 16px; max-width: 100%; width: fit-content; text-align: center;">
           <div class="washi-tape" style="background: rgba(238, 220, 255, 0.75); left: 38%;"></div>
           <div style="overflow: hidden; border-radius: var(--radius-sm); border: 1px solid var(--border-soft); background: #ffffff;">
-            <iframe title="Interactive Voyant Tools Cirrus word cloud visualization showing corpus word frequencies" style='width: 567px; max-width: 100%; height: 513px; border: none; display: block;' src='https://voyant-tools.org/tool/Cirrus/?visible=25&corpus=53f986b679ab667d278824424b049b7e'></iframe>
+            <iframe title="Interactive Voyant Tools Cirrus word cloud visualization showing corpus word frequencies" loading="lazy" style='width: 567px; max-width: 100%; height: 513px; border: none; display: block;' src='https://voyant-tools.org/tool/Cirrus/?visible=25&corpus=53f986b679ab667d278824424b049b7e'></iframe>
           </div>
           <div class="polaroid-caption" style="margin-top: 12px; text-align: center;">
             <span style="font-size: 1.05rem; font-weight: 700;">☁️ Voyant Tools — Cirrus Word Cloud</span>
@@ -88,7 +89,7 @@
         <div class="polaroid-frame" style="padding: 16px; max-width: 100%; width: fit-content; text-align: center;">
           <div class="washi-tape" style="background: rgba(255, 229, 212, 0.75); left: 38%;"></div>
           <div style="overflow: hidden; border-radius: var(--radius-sm); border: 1px solid var(--border-soft); background: #ffffff;">
-            <iframe title="Interactive Voyant Tools Trends line graph showing relative document frequencies for old, night, louder, heard, and eye" style='width: 567px; max-width: 100%; height: 513px; border: none; display: block;' src='https://voyant-tools.org/tool/Trends/?query=old&query=night&query=louder&query=heard&query=eye&mode=document&corpus=53f986b679ab667d278824424b049b7e'></iframe>
+            <iframe title="Interactive Voyant Tools Trends line graph showing relative document frequencies for old, night, louder, heard, and eye" loading="lazy" style='width: 567px; max-width: 100%; height: 513px; border: none; display: block;' src='https://voyant-tools.org/tool/Trends/?query=old&query=night&query=louder&query=heard&query=eye&mode=document&corpus=53f986b679ab667d278824424b049b7e'></iframe>
           </div>
           <div class="polaroid-caption" style="margin-top: 12px; text-align: center;">
             <span style="font-size: 1.05rem; font-weight: 700;">📈 Voyant Tools — Trends Graph</span>
@@ -166,6 +167,8 @@
           <li><strong>Tools:</strong> Voyant Tools, ChatGPT, and Gemini.</li>
           <li><strong>GPT prompts:</strong> “Can you give me an interpretation of ‘The Tell-Tale Heart’ by Edgar Allan Poe?”; “Tell me about the historical context now”; “Now tell me about symbolism.” I used the same prompts with ChatGPT and Gemini.</li>
           <li><strong>Limitations:</strong> Voyant does not explain the importance of patterns or capture meanings that defy them. GPT responses reproduce familiar readings and may not look beyond interpretations already established.</li>
+          <li><strong>AI vs. human contributions:</strong> Voyant generated counts and visualizations; the chatbots generated interpretations; I selected comparisons and wrote the argument about what human close reading contributes.</li>
+          <li><strong>License:</strong> “The Tell-Tale Heart” is public domain. Voyant, ChatGPT, and Gemini remain subject to their respective platform terms.</li>
         </ul>
       </div>
 

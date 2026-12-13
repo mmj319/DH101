@@ -3,7 +3,7 @@
 :root {
   color-scheme: light;
   --primary-pink: #f29bb0;
-  --primary-hover: #e0728c;
+  --primary-hover: #9e2254;
   --primary-deep: #9e2254;
   --pastel-lavender: #f2e8ff;
   --pastel-lavender-dark: #582994;
@@ -52,7 +52,7 @@
   --bg-dots-2: #ffe3ec;
   --toggle-bg: #fff0f5;
   --toggle-color: var(--text-main);
-  --toggle-hover-color: #ffffff;
+  --toggle-hover-color: #382a35;
 }
 
 /* Dark Mode Theme */
@@ -214,6 +214,23 @@ a:hover {
   max-width: 1040px;
 }
 
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: -10000px;
+  z-index: 1000;
+  padding: 10px 16px;
+  border: 2px solid var(--primary-deep);
+  border-radius: var(--radius-full);
+  background: var(--bg-card);
+  color: var(--text-main);
+  font-weight: 800;
+}
+
+.skip-link:focus {
+  left: 8px;
+}
+
 .cute-nav-inner {
   background: var(--nav-bg);
   backdrop-filter: blur(12px);
@@ -311,7 +328,7 @@ a:hover {
 }
 
 .theme-toggle:focus-visible {
-  outline: 2px solid var(--primary-pink);
+  outline: 3px solid var(--primary-deep);
   outline-offset: 2px;
 }
 
@@ -836,7 +853,7 @@ a:hover {
 .skill-pill:hover {
   transform: translateY(-2px);
   background: var(--primary-pink);
-  color: #ffffff;
+  color: var(--text-main);
   border-color: var(--primary-pink);
 }
 

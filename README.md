@@ -4,6 +4,8 @@ Hello, DH! Welcome to my course website and personal digital portfolio for **DH 
 
 This site documents my critical making this semester, with reflections, projects, and course materials.
 
+**Live website:** [mmj319.github.io/DH101](https://mmj319.github.io/DH101/)
+
 ## 🌟 Quick Links
 - 🏠 **[Homepage & Interactive Portfolio](index.html)**
 - 🐾 **[Angel Baby's Corner (Dog Space)](pages/dog.md)**

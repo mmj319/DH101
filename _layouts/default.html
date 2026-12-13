@@ -19,8 +19,9 @@
   </script>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
   <!-- Navigation Header -->
-  <nav class="cute-nav">
+  <nav class="cute-nav" aria-label="Main navigation">
     <div class="cute-nav-inner">
       <a href="{{ site.baseurl }}/" class="cute-brand" aria-label="Maddie's Space - Return to Home">
         <span class="brand-sparkle" aria-hidden="true">✨</span> Maddie's Space 🌸
@@ -39,7 +40,7 @@
   </nav>
 
   <!-- Main Content Wrapper -->
-  <main class="container">
+  <main id="main-content" class="container">
     <article class="markdown-content">
       {{ content }}
     </article>

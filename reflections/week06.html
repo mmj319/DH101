@@ -18,8 +18,9 @@
   </script>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
   <!-- Navigation Header -->
-  <nav class="cute-nav">
+  <nav class="cute-nav" aria-label="Main navigation">
     <div class="cute-nav-inner">
       <a href="../index.html" class="cute-brand" aria-label="Maddie's Space - Return to Home">
         <span class="brand-sparkle" aria-hidden="true">✨</span> Maddie's Space 🌸
@@ -37,7 +38,7 @@
     </div>
   </nav>
 
-  <main class="container">
+  <main id="main-content" class="container">
     <article class="markdown-content">
       <div style="text-align: center; margin-bottom: 24px;">
         <div style="display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-bottom: 12px;">
@@ -71,17 +72,20 @@
 
       <h2>My Reflection</h2>
       <div class="cute-card" style="margin-bottom: 24px;">
-        <p style="margin-top: 0;">
+        <p style="margin-bottom: 16px; line-height: 1.7; color: var(--text-main); font-size: 1rem;">
           What exactly do we gain and lose when we have machines “read” literature for us? This question cannot be answered with complete certainty. One thing we may gain is the ease and speed of feeding a machine texts we might not want to engage with fully. A quick Voyant analysis or brief overview of a text’s important ideas takes much less time than reading and unpacking a 5,000-word text ourselves. That can be tempting when we are short on time or struggling to understand what a text is trying to show us.
         </p>
-        <p>
+        <p style="margin-bottom: 16px; line-height: 1.7; color: var(--text-main); font-size: 1rem;">
           Even with those benefits, we lose possibilities when a machine does the reading for us. We may miss meanings beyond the patterns and established theories already identified. AI cannot read as deeply as a human; it can examine the text’s surface, including familiar discussions and the data it contains, but it may not discover the meanings a person brings to it.
         </p>
-        <p>
+        <p style="margin-bottom: 16px; line-height: 1.7; color: var(--text-main); font-size: 1rem;">
           AI can help guide a human interpretation and push theory forward, but it should be used collaboratively. Both human reading and machine analysis can help us develop arguments and new theories. We should trust ourselves to read alongside AI. Otherwise, we risk losing the possibilities of reading for ourselves, and interpretations we might have contributed may never come to fruition.
         </p>
-        <p style="margin-bottom: 0;">
+        <p style="margin-bottom: 16px; line-height: 1.7; color: var(--text-main); font-size: 1rem;">
           AI can be used in conjunction with human reading, but it should not replace it. There is so much to gain from reading something yourself, even when the text is difficult.
+        </p>
+        <p style="margin-bottom: 16px; line-height: 1.7; color: var(--text-main); font-size: 1rem;">
+          This distinction is supported by Bender et al.'s warning that fluent language does not prove understanding; a model can produce a confident interpretation because it recognizes patterns in training data, not because it has read and experienced the text (“Stochastic Parrots” 610–618). The Voyant analysis also demonstrates this tension: it can identify frequency, but it cannot decide why a repeated word matters in a particular scene. Human close reading remains necessary to test and transform those patterns into an argument.
         </p>
       </div>
 

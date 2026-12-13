@@ -19,7 +19,8 @@
 </head>
 <body>
   <!-- Navigation Header -->
-  <nav class="cute-nav">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <nav class="cute-nav" aria-label="Main navigation">
     <div class="cute-nav-inner">
       <a href="../index.html" class="cute-brand" aria-label="Maddie's Space - Return to Home">
         <span class="brand-sparkle" aria-hidden="true">✨</span> Maddie's Space 🌸
@@ -37,7 +38,7 @@
     </div>
   </nav>
 
-  <main class="container">
+  <main id="main-content" class="container">
     <article class="markdown-content">
       <div style="text-align: center; margin-bottom: 24px;">
         <div style="display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-bottom: 12px;">
@@ -72,7 +73,7 @@
           <div class="washi-tape" style="background: rgba(220, 242, 231, 0.75); left: 38%;"></div>
           <div class="polaroid-img-box" style="margin-bottom: 14px;">
             <button type="button" class="image-lightbox-trigger" data-image-lightbox-trigger aria-label="Enlarge the What's for Lunch comic">
-              <img src="../assets/images/campus-lunch-comic.png" alt="What's for Lunch? – Campus dining comic strip created with ChatGPT, Procreate, and Canva" style="max-height: 800px; object-fit: contain; margin: 0 auto; display: block;">
+              <img src="../assets/images/campus-lunch-comic.png" alt="What's for Lunch? – Campus dining comic strip created with ChatGPT, Procreate, and Canva" loading="lazy" decoding="async" style="max-height: 800px; object-fit: contain; margin: 0 auto; display: block;">
             </button>
           </div>
           <div class="polaroid-caption" style="text-align: center;">
@@ -136,6 +137,8 @@
         </blockquote>
         <p><strong>What AI generated:</strong> Dialogue draft options and multi-panel image arrangements.</p>
         <p><strong>What you changed or decided:</strong> I compiled the different dialogue drafts I was given to create a final dialogue I was pleased with. I also decided what images I wanted each panel to depict and how I wanted the panels to be formatted.</p>
+        <p><strong>Sources &amp; course concept:</strong> The premise comes from the course discussion of authorship and storytelling. The process applies Bender et al.'s warning that fluent AI language may repeat familiar patterns rather than demonstrate understanding.</p>
+        <p style="margin-bottom: 0;"><strong>License:</strong> The comic and drawings are original course work by Maddie Jensen. ChatGPT, Procreate, and Canva remain subject to their respective platform terms.</p>
       </div>
 
 
@@ -157,7 +160,7 @@
   <dialog class="image-lightbox" data-image-lightbox aria-label="Enlarged artwork" style="width: fit-content; max-width: 92vw; max-height: 85vh; margin: auto; overflow: auto; padding: 16px; box-sizing: border-box;">
     <div class="image-lightbox-inner" style="display: flex; max-width: 100%; max-height: calc(85vh - 32px); flex-direction: column; align-items: center; gap: 12px;">
       <button type="button" class="btn-cute btn-primary image-lightbox-close" data-image-lightbox-close style="align-self: flex-end;">← Back to make</button>
-      <img class="image-lightbox-image" data-image-lightbox-image alt="" style="display: block; width: auto; height: auto; max-width: calc(92vw - 34px); max-height: calc(85vh - 96px); object-fit: contain;">
+      <img class="image-lightbox-image" data-image-lightbox-image alt="Enlarged artwork" style="display: block; width: auto; height: auto; max-width: calc(92vw - 34px); max-height: calc(85vh - 96px); object-fit: contain;">
     </div>
   </dialog>
   <script src="../assets/js/image-lightbox.js"></script>

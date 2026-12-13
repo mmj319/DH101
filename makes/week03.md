@@ -8,15 +8,9 @@
 ![Edited selfie with doodles, cat ears, hearts, and 'A filter unbeknownst to me'](../assets/images/ChatSelfieEdited.PNG)
 
 ## Process Notes
-How did you make this? 
-
 I made these images through inputing a series of detailed prompts to ChatGPTs interface. I put in an intial description and then tweaked and added more description based on what image the AI returned to me. I did this until I was relatively happy with the image. Then to create my tampered with image I took the image the AI gave me and put it into IBIS paint X and drew on top of it until I was happy with the results.
 
-What tools did you use?
-
 For this project I utilized ChatGPT's image creation and IBIS Paint X. 
-
-What decisions did you make?
 
 I decided what prompts to give the AI. Then after I had an image I was pleased with I decided to add some more filteresque features to the image to really accentuate how filtered it already felt. I decided to add text "A filter Unbknownst to Me" to add to the theme I was already sensing. 
 
@@ -26,9 +20,14 @@ Everything else is where I don’t see myself. The face just looks uncanny. It l
 
 ## Attribution & AI Use
 
-- AI prompts (summary):
+- AI tool: ChatGPT image creation.
+- AI prompts (summary): First I described my hair, eyes, face, skin, and clothing; then I asked for adjustments to body shape, lips, freckles, eyelids, nose, and eyebrows.
 
 Initial Prompt to Create: a selfie for me of a white girl. Her hair is brown with a little blonde mixed in and its curly and chin length. Curl type 3b. Her hair is a little flat near the scalp though. She has bangs that are down to her eybrows, the bangs are also curly. Her eyebrows are also slighlty lighter than the rest of her hair. Her eyes are hazel, hooded, and double lidded, and she usually wears winged black eyeliner.Her face is a little round and chubby and her cheeks are usually pretty red. She is also usually in a toilet-bound hanako kun shirt
 
 Edits made to get second image: She's a little chubbier than that and her lips are smaller. She has light freckling on her nose and cheeks. Her lips aren't that big. Her eyes have an extra bottom crease. And her nose is more button shaped. Her eyebrows also aren't that defined and the extra lower lid crease is not that defined.
+
+- AI generated the portraits; I supplied descriptions, revised the prompts, and drew the final filter treatment in IBIS Paint X.
+- Image-editing tool: IBIS Paint X.
+- Sources and license: My self-description and original edits; ChatGPT-generated images are included in this course project under the platform's terms.
 

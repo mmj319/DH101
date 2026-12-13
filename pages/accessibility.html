@@ -19,7 +19,8 @@
 </head>
 <body>
   <!-- Navigation Header -->
-  <nav class="cute-nav">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <nav class="cute-nav" aria-label="Main navigation">
     <div class="cute-nav-inner">
       <a href="../index.html" class="cute-brand" aria-label="Maddie's Space - Return to Home">
         <span class="brand-sparkle" aria-hidden="true">✨</span> Maddie's Space 🌸
@@ -37,7 +38,7 @@
     </div>
   </nav>
 
-  <main class="container">
+  <main id="main-content" class="container">
     <article class="markdown-content">
       <div style="text-align: center; margin-bottom: 28px;">
         <div style="display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-bottom: 12px;">
@@ -52,43 +53,51 @@
       </div>
 
 
-      <h2>Accessibility Principles in DH101</h2>
+      <h2>Making the Site Easier to Use</h2>
       <p>
-        Digital spaces should be welcoming, accessible, and comfortable for everyone. In designing this portfolio, accessibility is not an afterthought—it is a core creative principle that shapes visual styling, contrast ratios, and structural hierarchy.
+        I like the soft colors and handmade feel of this site, but I also want the pages to be comfortable to read and navigate. As I built the portfolio, I made a few practical changes so the style would not get in the way.
       </p>
 
       <div class="cute-card" style="margin-bottom: 24px;">
-        <h3 style="margin-top: 0; color: var(--primary-deep); display: flex; align-items: center; gap: 8px;">
-          <span>🎨</span> Visual & Contrast Considerations
-        </h3>
+        <h3 style="margin-top: 0; color: var(--primary-deep);">Getting around</h3>
         <p>
-          This website includes both a soft pastel light mode and a deep plum/midnight dark mode. In both modes, color palettes are carefully calibrated for readability and reduced eye strain:
+          The pages share the same header and weekly navigation, so it is easier to know where you are and where to go next. I added a “Skip to main content” link for people using a keyboard, and made sure the pages use headings in a sensible order.
         </p>
-        <ul>
-          <li><strong>Text Contrast:</strong> Dark charcoal text (#4a3e47) on creamy backgrounds in light mode, and crisp light text (#f5edf2) on deep plum backgrounds in dark mode.</li>
-          <li><strong>Typography:</strong> Friendly, highly legible rounded sans-serif typefaces (<em>Quicksand</em> for headings and <em>Nunito</em> for body copy) chosen for clear letterforms and easy reading.</li>
-          <li><strong>Spacing & Hierarchy:</strong> Generous line height (1.7), clear headings, and structured cards to support screen readers and reduce cognitive fatigue.</li>
-        </ul>
+        <p>
+          Links and buttons show a visible focus outline when selected with a keyboard. Embedded maps and games have titles that explain what they contain before someone opens them.
+        </p>
       </div>
 
       <div class="cute-card" style="margin-bottom: 24px;">
-        <h3 style="margin-top: 0; color: var(--primary-deep); display: flex; align-items: center; gap: 8px;">
-          <span>🏷️</span> Image Descriptions & Alt Text
-        </h3>
+        <h3 style="margin-top: 0; color: var(--primary-deep);">Pictures and smaller screens</h3>
         <p>
-          Every visual artifact—from Angel Baby's photos to our multi-panel comics and AI selfies—includes comprehensive descriptive <code>alt</code> attributes. This ensures that visitors using screen readers or browsing on text-only clients have full access to visual humor, artistic details, and project context.
+          I wrote descriptions for project images, including what changes between the AI selfie and my edited version and what information appears on each infographic page. Small decorative icons are hidden from screen readers when they do not add useful information.
+        </p>
+        <p>
+          I use flexible image sizes and layouts that rearrange on phones. Navigation can wrap rather than shrink into tiny links, and embedded content has a title so its purpose is clear.
+        </p>
+      </div>
+
+      <div class="cute-card" style="margin-bottom: 24px;">
+        <h3 style="margin-top: 0; color: var(--primary-deep);">Color, type, and motion</h3>
+        <p>
+          I kept both light and dark themes and checked a few important color combinations, especially links and buttons in their hover states. Some of the original pink-on-pink combinations were hard to read, so I changed the text color while keeping the pink accent. Body text has generous line spacing, and the site turns off some motion for people who prefer reduced animation.
+        </p>
+        <p style="margin-bottom: 0;">
+          Quicksand and Nunito fit the friendly visual style while keeping headings distinct from body text.
         </p>
       </div>
 
       <div class="cute-card">
-        <h3 style="margin-top: 0; color: var(--primary-deep); display: flex; align-items: center; gap: 8px;">
-          <span>⌨️</span> Keyboard & Motor Navigation
-        </h3>
-        <p>
-          All interactive elements—including the dark/light mode switcher, navigation bars, and weekly make buttons—are built with standard semantic HTML buttons and links with clear focus states to support keyboard-only navigation.
+        <h3 style="margin-top: 0; color: var(--primary-deep);">Still a work in progress</h3>
+        <p style="margin-bottom: 0;">
+          These changes make the site easier to use, but they do not guarantee that every page or embedded service will work for everyone. I will keep checking the site as I add projects, especially on phones and with keyboard navigation.
         </p>
       </div>
 
+      <p style="margin-top: 18px;">
+        If you notice an accessibility issue or have trouble using the website, please <a href="mailto:jensen_m1@denison.edu">contact me at jensen_m1@denison.edu</a>.
+      </p>
 
       <div style="margin-top: 48px; padding-top: 24px; border-top: 2px dashed var(--border-soft); text-align: center;">
         <a href="../index.html" class="btn-cute btn-primary">🏠 Back to Home</a>

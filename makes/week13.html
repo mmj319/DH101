@@ -19,7 +19,8 @@
 </head>
 <body>
   <!-- Navigation Header -->
-  <nav class="cute-nav">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <nav class="cute-nav" aria-label="Main navigation">
     <div class="cute-nav-inner">
       <a href="../index.html" class="cute-brand" aria-label="Maddie's Space - Return to Home">
         <span class="brand-sparkle" aria-hidden="true">✨</span> Maddie's Space 🌸
@@ -37,7 +38,7 @@
     </div>
   </nav>
 
-  <main class="container">
+  <main id="main-content" class="container">
     <article class="markdown-content">
       <div style="text-align: center; margin-bottom: 24px;">
         <div style="display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-bottom: 12px;">
@@ -71,7 +72,7 @@
           <div class="washi-tape" style="background: rgba(220, 242, 231, 0.75); left: 38%;"></div>
           <div class="polaroid-img-box" style="margin-bottom: 14px;">
             <button type="button" class="image-lightbox-trigger" data-image-lightbox-trigger aria-label="Enlarge A Letter from the Future">
-              <img src="../assets/images/ai-futures-letter.png" alt="A futuristic digital letter from a grandmother to her grandchild, reflecting on AI, technology, and the natural world." style="max-width: 100%; max-height: 900px; object-fit: contain; margin: 0 auto; display: block;">
+              <img src="../assets/images/ai-futures-letter.png" alt="A futuristic digital letter from a grandmother to her grandchild, reflecting on AI, technology, and the natural world." loading="lazy" decoding="async" style="max-width: 100%; max-height: 900px; object-fit: contain; margin: 0 auto; display: block;">
             </button>
           </div>
           <div class="polaroid-caption" style="text-align: center;">
@@ -135,9 +136,14 @@
 
       <h2>Attribution</h2>
       <div class="cute-card">
-        <p style="margin: 0;">
-          I wrote the letter myself. To create the image in the artifact, I pasted the letter into ChatGPT with the prompt: “Can you create an image of this letter being displayed by an android/ai in the year 2070?”
-        </p>
+        <ul style="padding-left: 20px; margin-bottom: 0;">
+          <li><strong>Tools:</strong> Original written drafting, ChatGPT, image-generation software, and graphic editing tools.</li>
+          <li><strong>AI prompt (summary):</strong> “Can you create an image of this letter being displayed by an android/AI in the year 2070?”</li>
+          <li><strong>What AI generated:</strong> A visual interpretation of the letter and future setting.</li>
+          <li><strong>What I changed or decided:</strong> I wrote the letter, selected the grandmother's perspective, revised the future setting, and chose the final visual composition.</li>
+          <li><strong>Sources:</strong> Crawford's “Earth” chapter and the course discussion of AI futures informed the critical context.</li>
+          <li><strong>License:</strong> The letter and final composition are my original course work. The AI-generated image is used only as part of this website assignment; no commercial reuse is claimed.</li>
+        </ul>
       </div>
 
 
@@ -159,7 +165,7 @@
   <dialog class="image-lightbox" data-image-lightbox aria-label="Enlarged artwork" style="width: fit-content; max-width: 92vw; max-height: 85vh; margin: auto; overflow: auto; padding: 16px; box-sizing: border-box;">
     <div class="image-lightbox-inner" style="display: flex; max-width: 100%; max-height: calc(85vh - 32px); flex-direction: column; align-items: center; gap: 12px;">
       <button type="button" class="btn-cute btn-primary image-lightbox-close" data-image-lightbox-close style="align-self: flex-end;">← Back to make</button>
-      <img class="image-lightbox-image" data-image-lightbox-image alt="" style="display: block; width: auto; height: auto; max-width: calc(92vw - 34px); max-height: calc(85vh - 96px); object-fit: contain;">
+      <img class="image-lightbox-image" data-image-lightbox-image alt="Enlarged artwork" style="display: block; width: auto; height: auto; max-width: calc(92vw - 34px); max-height: calc(85vh - 96px); object-fit: contain;">
     </div>
   </dialog>
   <script src="../assets/js/image-lightbox.js"></script>

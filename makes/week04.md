@@ -7,15 +7,9 @@ A comic depicting th estruggles that come with trying to find good food when you
 ![What's for Lunch? – Campus dining comic strip](../assets/images/campus-lunch-comic.png)
 
 ## Process Notes
-How did you make this? 
-
 I made this by asking ChatGPT to generate a dialogue draft for a 6 panel comic about struggling to find lunch options at school. I then went to procreate and drew a panel for each piece of dialogue and then put the images into canva to input the dialogue onto each image. I then had ChatGPT format my images into a comic book format. 
 
-What tools did you use?
-
 I utilized ChatGPT, Procreate, and Canva to make the final product. 
-
-What decisions did you make?
 
 I decided what I wanted the final dialogue draft to look like, what I wanted the final images to look like, and I helped the AI into formatting the images into a comic book arrangement I liked. 
 
@@ -28,10 +22,10 @@ I also had AI format the images into the comic book format, which took human int
 
 
 ## Attribution & AI Use
-- AI Tool: ChatGPT (Dialogue Draft and formatting images into a comic book format)
-Human Contribution: Main Story Premise, Editing and compiling of drafts to make the final version, used Procreate to illustrate each panel by hand, and used Canva to put the dialogue text onto each image
-AI Role: Assists in accessibility and convenience of creation 
+- AI Tool: ChatGPT for dialogue drafts and layout attempts.
+- Human Contribution: I came up with the premise, edited the drafts, drew each panel in Procreate, and added dialogue in Canva.
 
-- AI prompts (summary): "Create a dialogue draft for a 6 panel comic for me about bad dining options on campus, make it funny" and "Im going to send you six images, I want you to compile them into a comic book format" 
-- What AI generated: See Above 
-- What you changed or decided: I compiled the different dialogue drafts I was given to create a final dialogue I was pleased with. I also decided what images I wanted each panel to depcict and how I wanted the panels to be formatted. 
+- AI prompts (summary): "Create a dialogue draft for a 6 panel comic for me about bad dining options on campus, make it funny" and "Im going to send you six images, I want you to compile them into a comic book format"
+- What AI generated: Dialogue drafts and panel-layout attempts.
+- What you changed or decided: I combined drafts, drew the panels myself, and decided how the dialogue and images should appear.
+- Sources and license: Original premise and drawings; ChatGPT, Procreate, and Canva are used under their respective terms.

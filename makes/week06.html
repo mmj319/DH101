@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Week 6 – Text & Distant Reading | DH101 | Maddie Jensen</title>
+  <title>Make – Text Visualization | DH101 | Maddie Jensen</title>
   <link rel="stylesheet" href="../assets/css/style.css">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📖</text></svg>">
   <script>
@@ -41,13 +41,13 @@
     <article class="markdown-content">
       <div style="text-align: center; margin-bottom: 24px;">
         <div style="display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-bottom: 12px;">
-          <span class="badge badge-pink">🛠️ Critical Make 06</span>
+          <span class="badge badge-pink">🛠️ Make</span>
           <span class="badge badge-lavender">DH101 • Fall 2025</span>
           <span class="badge badge-mint">Denison University 🌸</span>
         </div>
-        <h1 style="border: none; padding: 0; margin-bottom: 8px;">📖 Week 6 – Text & Distant Reading</h1>
+        <h1 style="border: none; padding: 0; margin-bottom: 8px;">📖 Make – Text Visualization</h1>
         <p style="color: var(--text-muted); font-size: 1.05rem;">
-          Digital Humanities 101 • Critical Making &amp; Computational Inquiry
+          Voyant vs. GPT · Maddie Jensen
         </p>
       </div>
 
@@ -66,6 +66,9 @@
 
 
       <h2>The Artifact</h2>
+      <p style="color: var(--text-muted); margin-bottom: 20px; font-size: 1.05rem;">
+        This project compares Voyant Tools' statistical analysis with ChatGPT and Gemini's interpretations of “The Tell-Tale Heart” by Edgar Allan Poe.
+      </p>
       <div style="display: flex; flex-direction: column; gap: 32px; margin: 24px auto 36px; align-items: center;">
         <!-- Cirrus Word Cloud -->
         <div class="polaroid-frame" style="padding: 16px; max-width: 100%; width: fit-content; text-align: center;">
@@ -96,44 +99,73 @@
         </div>
       </div>
 
+      <div class="cute-card" style="margin-bottom: 24px;">
+        <h3 style="margin-top: 0; color: var(--primary-deep);">Voyant Analysis</h3>
+        <p>
+          Voyant returned a statistical analysis of the text. It reported the most frequent words and the text's readability index. The most frequent words were old (15), night (13), louder (12), heard (11), and eye (11). The Trends view shows that hearing-related words such as “heard” and “louder” spike in the last segment, compared with their relatively low frequency earlier in the text. Voyant also reported a readability index of 6.950 and an average of 13.3 words per sentence.
+        </p>
+        <p>
+          Voyant helps show the numbers related to a text, but it does not put those numbers into context. For example, it gives a readability index without explaining how it is calculated or what the number means. What counts as a good readability index?
+        </p>
+
+        <h3 style="color: var(--primary-deep);">GPT Analysis</h3>
+        <p>
+          I gave ChatGPT and Gemini the same prompts so I could compare their analyses of “The Tell-Tale Heart.” I first asked, “Can you give me an interpretation of ‘The Tell-Tale Heart’ by Edgar Allan Poe?” Then I asked, “Tell me about the historical context now,” followed by, “Now tell me about symbolism.” Both AIs gave similar responses, but ChatGPT included specific examples from lines in the story while Gemini did not.
+        </p>
+        <p>
+          Both discussed madness and guilt, and both identified the vulture eye as an important symbol. ChatGPT also discussed the narrator's unreliability, which Gemini did not. Their symbol lists were otherwise similar: ChatGPT mentioned the lantern and floorboards, while Gemini mentioned ticking time. Both gave confident but fairly surface-level observations—ideas that many readers might notice on an initial reading, rather than interpretations that challenge familiar readings.
+        </p>
+
+        <h3 style="color: var(--primary-deep);">Comparison</h3>
+        <p style="margin-bottom: 0;">
+          Voyant feels more robotic because it reports numbers and patterns without interpreting them. GPT appears more human at first because it discusses themes and symbols, but its analysis also stays close to familiar, surface-level readings. Neither the statistics nor the AI responses replace the deeper interpretations a human reader can develop.
+        </p>
+      </div>
+
       <h2>Process Notes</h2>
       <div class="cute-card" style="margin-bottom: 24px;">
         <h3 style="margin-top: 0; color: var(--primary-deep); display: flex; align-items: center; gap: 8px;">
           <span>💡</span> How did you make this?
         </h3>
-        <p style="color: var(--text-muted); font-style: italic;">
-          Document your step-by-step methodology and exploration process here.
+        <p>
+          I analyzed “The Tell-Tale Heart” in Voyant Tools, exploring its word frequencies, readability information, and trends across the text. I then gave ChatGPT and Gemini the same sequence of prompts about interpretation, historical context, and symbolism, and compared their responses with Voyant's data.
         </p>
 
         <h3 style="color: var(--primary-deep); display: flex; align-items: center; gap: 8px;">
           <span>🛠️</span> What tools did you use?
         </h3>
-        <p style="color: var(--text-muted); font-style: italic;">
-          List software, platforms, AI interfaces, libraries, or physical media utilized.
+        <p>
+          Voyant Tools for text analysis and visualization; ChatGPT and Gemini for AI-generated interpretations.
         </p>
 
         <h3 style="color: var(--primary-deep); display: flex; align-items: center; gap: 8px;">
           <span>🤔</span> What decisions did you make?
         </h3>
-        <p style="color: var(--text-muted); font-style: italic;">
-          Reflect on creative pivots, artistic choices, prompts selected, and curation decisions.
+        <p>
+          I used the same prompts with ChatGPT and Gemini to make their responses easier to compare. I focused on Voyant's word patterns and readability data, then compared those quantitative results with the themes, symbols, and examples raised by the AI tools.
         </p>
       </div>
 
       <h2>Reflection</h2>
       <div class="cute-card" style="margin-bottom: 24px;">
-        <p style="color: var(--text-muted); font-style: italic;">
-          Respond to this week's critical make prompt in 200–300 words. Consider how this make deepens your understanding of digital humanities, AI systems, ethics, and human creativity.
+        <p>
+          Through this activity, I learned that machines can observe different things of importance when they “read” a text, but their reading cannot replace the way humans read. Voyant reveals things a human may not initially recognize, such as word patterns and frequencies. It suggests that the most frequent words are the most important, but they may not be as important as they first seem. The old man's eye is one of the text's most recognized symbols, yet “eye” is not the most frequent word. The beating heart is also significant, but “heart” appears only eight times in the text's 2,148 words. Looking only at this analysis can obscure the meaning of particular symbols.
+        </p>
+        <p>
+          The AI's analysis seemed more like a human reading on the surface because it raised observations people commonly make about the text. However, it replicated familiar interpretations rather than creating new ones. Many of its observations were the same ones I learned in eighth-grade English. A human reader can make an argument for many different interpretations, including ideas that may not have appeared in earlier readings. AI cannot do the same; it draws on patterns and interpretations already present in its training data.
+        </p>
+        <p style="margin-bottom: 0;">
+          Using AI can save time, especially when we do not want to engage deeply with a text, but we may lose the chance to discover meanings beyond familiar theories and patterns. AI can help guide a human's interpretation and push theory forward, but it should be used in collaboration with our own reading. We should trust ourselves to read alongside AI; otherwise, the possibilities of our own interpretations may never come to fruition.
         </p>
       </div>
 
       <h2>Attribution &amp; AI Use</h2>
       <div class="cute-card">
         <ul style="padding-left: 20px; margin-bottom: 0;">
-          <li><strong>Tools used:</strong> <em>Specify tools</em></li>
-          <li><strong>AI prompts (summary):</strong> <em>Document prompts and queries</em></li>
-          <li><strong>What AI generated:</strong> <em>Distinguish machine output</em></li>
-          <li><strong>What you changed or decided:</strong> <em>Highlight human intervention and curation</em></li>
+          <li><strong>Text:</strong> Edgar Allan Poe, “The Tell-Tale Heart.”</li>
+          <li><strong>Tools:</strong> Voyant Tools, ChatGPT, and Gemini.</li>
+          <li><strong>GPT prompts:</strong> “Can you give me an interpretation of ‘The Tell-Tale Heart’ by Edgar Allan Poe?”; “Tell me about the historical context now”; “Now tell me about symbolism.” I used the same prompts with ChatGPT and Gemini.</li>
+          <li><strong>Limitations:</strong> Voyant does not explain the importance of patterns or capture meanings that defy them. GPT responses reproduce familiar readings and may not look beyond interpretations already established.</li>
         </ul>
       </div>
 

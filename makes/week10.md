@@ -6,7 +6,7 @@
 ## Process Notes
 I planned the game's choices, rules, and outcomes, then built the interface and tested whether the player could understand its boundaries.
 
-**Tools used:** Twine and an AI image-generation tool for images used in the game.
+**Tools used:** Twine and ChatGPT to create images used in the game.
 
 **Decisions:** I set the narrative paths and revised the interface so the player could see how each choice affected the outcome.
 
@@ -14,8 +14,8 @@ I planned the game's choices, rules, and outcomes, then built the interface and 
 The game shows that player agency is shaped by the choices a designer makes available. AI can generate more possible responses, but human design determines the rules and what consequences count.
 
 ## Attribution & AI Use
-- Tools used: Twine and an AI image-generation tool.
-- AI prompts (summary): Prompts were used to generate visual assets for the game.
+- Tools used: Twine and ChatGPT for image generation.
+- AI prompts (summary): Asked ChatGPT to create visual assets for the game.
 - What AI generated: Images only; I wrote the premise, choices, dialogue, and branching story.
 - What I changed or decided: I selected the images and built and tested the story in Twine.
-- Sources and license: The game story is original; Twine and the image-generation service are subject to their respective terms.
+- Sources and license: The game story is original; Twine and ChatGPT are subject to their respective terms.
